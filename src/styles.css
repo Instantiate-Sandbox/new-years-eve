@@ -35,3 +35,8 @@ html, body { margin: 0; background: var(--navy); color: var(--text); }
 .countdown-number { font-size: clamp(8rem, 40vw, 30rem); font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; line-height: 1; }
 .happy h1, .greeting h1 { font-size: clamp(2.5rem, 8vw, 6rem); margin: 1rem 0; color: var(--gold); }
 @media (prefers-reduced-motion: reduce) { .art-pulse { animation: none; } .panel-body { transition: none; } }
+.sound-button { position: fixed; right: 1rem; bottom: 1rem; z-index: 10; background: var(--gold); color: var(--navy); border: 0; border-radius: 999px; padding: .8rem 1.2rem; font-weight: 700; cursor: pointer; }
+.mini-player { position: fixed; right: 1rem; bottom: 1rem; z-index: 10; max-width: 20rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; background: rgba(11,16,48,.9); border: 1px solid var(--indigo); border-radius: 12px; padding: .6rem .8rem; font-size: .85rem; }
+.mini-player p { margin: 0; flex-basis: 100%; }
+.mini-player button { background: var(--indigo); color: var(--text); border: 0; border-radius: 6px; padding: .3rem .7rem; cursor: pointer; }
+.credits { font-size: .75rem; opacity: .75; }

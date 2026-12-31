@@ -25,3 +25,5 @@ Phase: implement. Next: Task 1 in plan.md.
 - Move `deploy/pages.yml` to `.github/workflows/pages.yml` (the bot token can't push workflow files), then set Pages source to "GitHub Actions".
 - Tasks 2–5 done. Ruling: `createEngine(script)` takes the launch script as an argument (plan's no-arg signature couldn't know the script).
 - Tasks 6–7 done (show view, phase views, routing). Ruling: App = ClockProvider + exported AppView; routing tests use fake system time.
+- Task 8 done. Music hosts (incompetech, FMA, archive.org) unreachable from this worker, so `tracks: []`; tests use fixtures. Sound button/player stay hidden until tracks exist.
+- Needs human: add CC0/CC-BY tracks to `public/audio/`, `src/content/tracks.ts` and `CREDITS.md` (see README / CREDITS.md).
