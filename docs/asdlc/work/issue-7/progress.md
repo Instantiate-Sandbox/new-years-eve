@@ -25,3 +25,13 @@ Spec done. Next phase: plan.
 
 ## Resume here
 Plan done. Next phase: implement (start at Task 1).
+
+## Implement
+- Task 1 (timeline, zones) and Task 2 (running test clock, panel) done and pushed. Hero/final views (Task 5 views) added early; brand/tests follow.
+
+### Fireworks root-cause investigation (Task 3, step A; `src/fireworks/Fireworks.devices.test.tsx`)
+Repro tests were run against the unchanged `Fireworks.tsx` before any fix:
+- **CONFIRMED (failing before fix):** canvas backing size was set only on mount and `resize`. After `orientationchange`, a `visualViewport` resize (mobile address bar hiding or showing) and a tab returning to visible, the canvas kept its old size (e.g. 780x1688 after rotating to 844x390) while CSS stretched it to the new viewport, so the show was squashed or cropped. A phone rotating or scrolling the address bar is the likeliest cause of "no/wrong fireworks" in the field.
+- Not reproducible in jsdom (tests passed on old code): canvas size at the 6 viewports, a particle drawn within 2 s at each size, joining mid-show (21:02, 00:05), the page switching into the show by itself at 21:00 without reload, reduced motion drawing a non-empty canvas, return from a 90 s hidden tab.
+- Also fixed because it is wrong even if not the visible cause: engine interpolation used wall `performance.now()` between 250 ms ticks, so a simulated clock at 8x was not driven by the simulated rate; sounds were skipped for reduced motion; the family show was sparse (one small burst every ~4 s).
+- Cannot be checked here: a real phone or tablet (GPU/canvas limits, battery saver). Listed under Needs human.
