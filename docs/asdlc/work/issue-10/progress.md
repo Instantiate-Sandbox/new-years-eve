@@ -22,3 +22,17 @@ Next: Task 2 (dim overlay), then Task 3 (banner), Task 4 (a11y/docs).
 Task 2 done: DimOverlay (rendered inside Stage, not AppView, so z-index 2 sits inside the stage stacking context below the canvas z3).
 
 Task 3 done: Banner (z 8 so it shows over countdown overlays; mobile strip above plug bar); dim colour moved to brand token --dim.
+
+Task 4 done: axe tests in `src/a11y.test.tsx` already scan every phase (banner phases and both dimmed phases) and pass with the new elements; README updated.
+
+## Manual check list (real browser)
+- Mobile (<=600px): banner strip vs countdown, carousel controls, card, plug bar, footer, safe-area inset; no overlap.
+- Tablet/desktop: banner bottom-right above footer; check it against the centred plug bar on narrow tablets.
+- Dim: fades 1s into/out of family and midnight shows; instant with reduced motion; clicks pass through.
+- Banner readable over countdown/final overlays (z 8).
+
+## Needs human
+- Real-browser check on mobile and tablet (no browser in this worker; layout is covered only by CSS assertions).
+
+## Resume here
+Implement complete. Next phase: verify.

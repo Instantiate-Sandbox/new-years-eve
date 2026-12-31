@@ -26,6 +26,9 @@ Open the page with `?test=NYE2026` in the URL (there is no visible button). It s
 ## Times and time zones
 Every time (noon, 21:00, 21:05, 23:30, 23:59, midnight, the end of the midnight show and the greeting) is built from the visitor's own device clock and time zone. The zone in use is shown near the countdown. Phases: family show 21:00-21:05, big countdown 23:30-23:59, full-screen last minute 23:59-00:00, midnight show 00:00-00:10.
 
+## Fireworks focus and banner
+While a fireworks show runs (family 21:00-21:05, midnight 00:00-00:10) the page behind the canvas is dimmed to 85% black (`.fireworks-dim`, a 1s fade, instant with reduced motion). In every other phase, including test mode, a "Happy 2027 from Instantiate" banner shows at the bottom (bottom-right on desktop/tablet, a strip above the plug bar on phones). It is not interactive and ignores pointer events. There is no sound feature.
+
 ## Brand
 Instantiate brand tokens (colour, radius, spacing, type) are CSS custom properties in `src/brand.css`; `src/styles.css` uses them only. Plus Jakarta Sans is self-hosted from `src/assets/fonts/` (OFL, see `CREDITS.md`). The logo is `src/assets/logo.svg`.
 
