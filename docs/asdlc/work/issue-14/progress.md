@@ -15,3 +15,5 @@ Phase intake complete. Next: clarify (asdlc:clarify). Open questions: crowd styl
 - Eyeball the show on desktop and mobile (no browser in the worker): pacing, shell tail look, crowd size vs banner/plug bar.
 
 - review complete: PR opened.
+
+- release complete: PR #16 merged; main ci success (run 52964781466); Pages deploy success (https://github.com/Instantiate-Sandbox/new-years-eve/actions/runs/52964781396). No tags/release-please in this repo. Tests 293 pass; coverage min 0 (no coverage command configured).
