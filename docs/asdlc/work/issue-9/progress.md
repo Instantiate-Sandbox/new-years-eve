@@ -46,3 +46,8 @@ Verify done. Next phase: review.
 PR #15 open against main, mergeable, CI green, branch pushed and clean. Merge is for a human. Still open: visual check of PNG/MP4.
 ## Resume here
 Review done; awaiting human merge.
+
+## Release phase
+PR #15 merged 2026-12-31T12:26:10Z. Main checks green: ci run 52964351103, Deploy to GitHub Pages run 52964351122 (success). No release PR open; deploy is the Pages workflow (no tags). coverage.min is 0 and no coverage command is configured, so it is trivially met. Still open for a human: visual check of og-image.png and og-video.mp4.
+## Resume here
+Release done.
