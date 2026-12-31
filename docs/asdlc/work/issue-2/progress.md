@@ -4,3 +4,12 @@
 ## Resume here
 Phase: clarify. Next: batch open questions (time zone, brand assets, images, music, secret code, 2 Jan cutover) per asdlc:clarify.
 Note: no .asdlc/app/APP.md or .asdlc/repo.yaml exists yet in this repo.
+- [x] spec: spec.md written (asdlc:spec). Times use the visitor's browser local time (per Q1.1/Q1.2).
+
+## Needs human
+- instantiate.com.au is blocked by this worker's proxy (403): real logo/colours not pulled. Placeholder wordmark/palette used; supply assets or allow the domain.
+- Music may not be downloadable here; if not, supply CC0/CC-BY tracks in public/audio/ and tracks.ts.
+- Pages must be set to deploy from "GitHub Actions" in repo settings.
+
+## Resume here
+Phase: plan. Next: write plan.md from spec.md.

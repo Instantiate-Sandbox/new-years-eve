@@ -34,8 +34,3 @@ Q1.4: Original generative art made in code (SVG/CSS/canvas gradients, shapes and
 Q1.5: I'll write 10 screens of safe, general Australian themes (e.g. First Nations culture, science and reef recovery, sport, volunteers and emergency crews, the arts) with a few thank-yous to groups and well-known legends. Each screen has no specific unverified 2026 claims, and the copy sits in one file (src/content/screens.ts) for you to edit with real news. (proposed default accepted)
 Q1.6: Bundle a few CC0 / CC-BY upbeat dance/disco tracks (e.g. from Free Music Archive, Pixabay-style CC0 or Incompetech), with credits in the page footer and a CREDITS file. An Indigenous-flavoured segment uses a CC0 didgeridoo/clapsticks-style track. Browsers block autoplay, so a "tap to start sound" button is shown, and the show also runs silent. Also add a little music player in the bottom right showing what is playing.
 Q1.7: Code "NYE2026", opened by a small clock icon in the bottom-left corner. It shows a slider and presets to simulate any time from 31 Dec 12:00 to 1 Jan 01:00 AEDT. The code sits in the client bundle, so it is a convenience lock and not real security. (proposed default accepted)
-
-## Decisions
-- Times use the visitor browser time zone. Q1.3: try fetching assets from instantiate.com.au during implementation; fall back to the text wordmark.
-
-READY
