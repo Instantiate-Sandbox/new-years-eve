@@ -34,3 +34,7 @@ Instantiate brand tokens (colour, radius, spacing, type) are CSS custom properti
 
 ## Deploy (GitHub Pages)
 `vite.config.ts` sets `base: '/new-years-eve/'`. The workflow is `.github/workflows/pages.yml`, and Pages is set to **GitHub Actions**. It deploys on push to `main`.
+
+## Share preview assets
+
+`index.html` carries Open Graph and Twitter card tags pointing at `https://instantiate-sandbox.github.io/new-years-eve/og-image.png` (1200x630) and `/og-video.mp4` (8 s, silent). Both files live in `public/` and are committed. Regenerate them with `pnpm assets:og` (deterministic; needs the dev dependencies `@resvg/resvg-js` and `ffmpeg-static`). The tags use the GitHub Pages base (`https://instantiate-sandbox.github.io/new-years-eve/`), matching Vite `base`. If a custom domain is added later, update `SITE_ORIGIN` in `scripts/og-shared.mjs` and `index.html`.

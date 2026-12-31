@@ -1,0 +1,6 @@
+---
+status: ready
+issue: 9
+---
+# REQ-9: Social share preview
+Open Graph and Twitter card tags in the static site's index.html. They reference an on-brand PNG and an optimised MP4 (9 seconds or shorter) of fireworks over Sydney Harbour with a Happy New Year and resolutions message. Builds on REQ-2 and REQ-5. See issue #9.
