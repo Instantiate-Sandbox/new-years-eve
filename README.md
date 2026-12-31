@@ -21,10 +21,10 @@ pnpm build      # static dist/
 ```
 
 ## Test mode
-Click the faint clock icon (bottom-left), enter `NYE2026`. A slider covers 31 Dec 12:00 to 1 Jan 01:00, with presets. The override lives in memory only; "Exit test mode" returns to the real clock. (It's a convenience lock, not security.) Note the midnight show runs 00:00–00:10, so the 00:10 preset shows the Happy New Year screen.
+Open the page with `?test=NYE2026` in the URL (there is no visible button). A slider covers 31 Dec 12:00 to 1 Jan 01:00, with presets. The override lives in memory only; "Exit test mode" returns to the real clock. (It's a convenience lock, not security.) Note the midnight show runs 00:00–00:10, so the 00:10 preset shows the Happy New Year screen.
 
 ## Music
-No tracks are bundled yet. Add CC0 / CC-BY tracks to `public/audio/`, register them in `src/content/tracks.ts`, and list them in `CREDITS.md` (a test fails if one is missing). Until then the sound button and player stay hidden and the shows run silently. The `indigenous` playlist plays only in the middle third of the midnight show.
+No tracks are bundled yet. Add CC0 / CC-BY tracks to `public/audio/`, register them in `src/content/tracks.ts`, and list them in `CREDITS.md` (a test fails if one is missing). Until then the music is silent; the synthesised firework sounds still play once a visitor taps the sound button (shown whenever the browser supports WebAudio). The `indigenous` playlist plays only in the middle third of the midnight show.
 
 ## Brand
 The wordmark is `src/assets/logo.svg` and colours are CSS variables in `src/styles.css`; replace with the real brand assets.

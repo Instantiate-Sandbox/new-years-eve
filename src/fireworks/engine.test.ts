@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { buildScript } from './script';
-import { createEngine, STEP_MS } from './engine';
+import { createEngine, STEP_MS, MAX_PARTICLES, reducedCap } from './engine';
+import type { Launch } from './script';
 import { FAMILY_SHOW_MS, MIDNIGHT_SHOW_MS } from '../timeline';
 
 describe('script', () => {
@@ -39,5 +40,41 @@ describe('engine', () => {
     const e = createEngine(script);
     e.stepTo(MIDNIGHT_SHOW_MS + 5000);
     expect(e.particles()).toHaveLength(0);
+  });
+});
+
+describe('intensity (AC8)', () => {
+  it('subdued has fewer, smaller launches than full for the same length', () => {
+    const sub = buildScript('midnight', MIDNIGHT_SHOW_MS, 7, 'subdued');
+    const full = buildScript('midnight', MIDNIGHT_SHOW_MS, 7, 'full');
+    const mean = (l: { size: number }[]) => l.reduce((a, b) => a + b.size, 0) / l.length;
+    expect(sub.length).toBeLessThan(full.length);
+    expect(mean(sub)).toBeLessThan(mean(full));
+  });
+  it('defaults: family subdued, midnight full', () => {
+    expect(buildScript('family', FAMILY_SHOW_MS, 3)).toEqual(buildScript('family', FAMILY_SHOW_MS, 3, 'subdued'));
+    expect(buildScript('midnight', 60000, 3)).toEqual(buildScript('midnight', 60000, 3, 'full'));
+  });
+  it('full uses the extra burst kinds', () => {
+    const kinds = new Set(buildScript('midnight', MIDNIGHT_SHOW_MS).map((l) => l.kind));
+    expect(kinds.has('chrysanthemum') || kinds.has('palm') || kinds.has('crackle')).toBe(true);
+  });
+});
+
+describe('particle cap (AC10)', () => {
+  const kinds: Launch['kind'][] = ['peony', 'willow', 'ring', 'chrysanthemum', 'palm', 'crackle'];
+  const heavy: Launch[] = Array.from({ length: 200 }, (_, i) => ({ t: 0, x: 0.5, y: 0.3, color: '#fff', size: 1.5, kind: kinds[i % 6] }));
+  it('never exceeds the full cap', () => {
+    const e = createEngine(heavy);
+    for (let t = 0; t <= 5000; t += STEP_MS) { e.stepTo(t); expect(e.particles().length).toBeLessThanOrEqual(MAX_PARTICLES); }
+    expect(MAX_PARTICLES).toBe(2500);
+  });
+  it('honours a reduced cap of at most 40%', () => {
+    expect(reducedCap).toBeLessThanOrEqual(1000);
+    const e = createEngine(heavy, { cap: reducedCap });
+    let peak = 0;
+    for (let t = 0; t <= 5000; t += STEP_MS) { e.stepTo(t); peak = Math.max(peak, e.particles().length); }
+    expect(peak).toBeGreaterThan(0);
+    expect(peak).toBeLessThanOrEqual(reducedCap);
   });
 });

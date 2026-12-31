@@ -1,29 +1,27 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useClockControl, useNow } from '../clock/ClockProvider';
 import { getBoundaries } from '../timeline';
-import { TestModeButton } from './TestModeButton';
-import { CodePrompt } from './CodePrompt';
 import { TestPanel } from './TestPanel';
+import { useTestParam } from './useTestParam';
 
+/** Hidden test mode: only opens via `?test=NYE2026`. No visible entry point. */
 export function TestMode() {
-  const [stage, setStage] = useState<'closed' | 'prompt' | 'panel'>('closed');
+  const enabled = useTestParam();
+  const [open, setOpen] = useState(true);
   const { setOverride } = useClockControl();
   const now = useNow();
+  const nowRef = useRef(now);
+  nowRef.current = now;
+  useEffect(() => {
+    if (!enabled) return;
+    const min = getBoundaries().noon.getTime();
+    const max = new Date(2027, 0, 1, 1, 0, 0).getTime();
+    setOverride(new Date(Math.min(max, Math.max(min, nowRef.current.getTime()))));
+  }, [enabled, setOverride]);
+  if (!enabled || !open) return null;
   return (
     <div className="testmode">
-      {stage === 'closed' && <TestModeButton onClick={() => setStage('prompt')} />}
-      {stage === 'prompt' && (
-        <CodePrompt
-          onCancel={() => setStage('closed')}
-          onSuccess={() => {
-            const min = getBoundaries().noon.getTime();
-            const max = new Date(2027, 0, 1, 1, 0, 0).getTime();
-            setOverride(new Date(Math.min(max, Math.max(min, now.getTime()))));
-            setStage('panel');
-          }}
-        />
-      )}
-      {stage === 'panel' && <TestPanel onExit={() => setStage('closed')} />}
+      <TestPanel onExit={() => setOpen(false)} />
     </div>
   );
 }

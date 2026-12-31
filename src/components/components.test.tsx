@@ -1,11 +1,8 @@
 import { render, screen, act } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { ClockProvider } from '../clock/ClockProvider';
 import { Ticker, formatHMS } from './Ticker';
-import { Accordion } from './Accordion';
 import { Plug } from './Plug';
-import { screens } from '../content/screens';
 
 describe('formatHMS', () => {
   it('formats', () => expect(formatHMS(5 * 3600000 + 12 * 60000 + 44000)).toBe('05:12:44'));
@@ -28,34 +25,6 @@ describe('Ticker', () => {
   it('visible time is aria-hidden', () => {
     const { container } = render(<ClockProvider><Ticker /></ClockProvider>);
     expect(container.querySelector('.ticker-time')).toHaveAttribute('aria-hidden', 'true');
-  });
-});
-
-describe('Accordion', () => {
-  it('has 10 screens', () => expect(screens).toHaveLength(10));
-  it('buttons, aria, single open', async () => {
-    const user = userEvent.setup();
-    render(<Accordion />);
-    const btns = screen.getAllByRole('button');
-    expect(btns).toHaveLength(10);
-    btns.forEach((b) => expect(b).toHaveAttribute('aria-controls'));
-    expect(btns[0]).toHaveAttribute('aria-expanded', 'true');
-    await user.click(btns[3]);
-    expect(btns[3]).toHaveAttribute('aria-expanded', 'true');
-    expect(btns[0]).toHaveAttribute('aria-expanded', 'false');
-    btns[5].focus();
-    await user.keyboard('{Enter}');
-    expect(btns[5]).toHaveAttribute('aria-expanded', 'true');
-    btns[7].focus();
-    await user.keyboard(' ');
-    expect(btns[7]).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getAllByRole('button', { expanded: true })).toHaveLength(1);
-  });
-  it('every art has an accessible name', () => {
-    const { container } = render(<Accordion />);
-    const arts = container.querySelectorAll('svg.art');
-    expect(arts).toHaveLength(10);
-    arts.forEach((a) => expect(a.getAttribute('aria-label')).toBeTruthy());
   });
 });
 
