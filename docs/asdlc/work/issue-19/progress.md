@@ -13,3 +13,6 @@ Note: the fixed `.ticker` is at the top (z 5), so the plan adds a `--ticker-h` o
 
 ## Implement phase · 2026-12-31
 Tasks 1-3 done; all checks pass; verify.md written. Real-device check listed under Needs human in verify.md.
+
+## Verify phase · 2026-12-31
+Re-ran install, lint, test (317 passed), build: all ok. verify.md current. Resume here: review phase (open PR).
