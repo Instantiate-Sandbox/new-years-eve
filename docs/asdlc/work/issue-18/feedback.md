@@ -1,3 +1,3 @@
 # From the team
 
-Just review in the foreground and push through
+I've approved the PR, get it through to prod in the foreground
