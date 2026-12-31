@@ -2,20 +2,21 @@ import type { Launch } from './script';
 
 const MASTER = 0.2; // master gain ceiling (<= 0.25), mixed under the music tracks
 
-export type FireworkSound = { play(kind: Launch['kind'], size: number): void };
+/** `at` is the audio-clock time the launch whistle starts; `dest` is where to connect (defaults to the speakers). */
+export type FireworkSound = { play(kind: Launch['kind'], size: number, at?: number, dest?: AudioNode): void };
 
 /** Synthesised launch/burst sounds. A silent no-op whenever no AudioContext is available. */
 export function createFireworkSound(getCtx: () => AudioContext | null): FireworkSound {
   return {
-    play(kind, size) {
+    play(kind, size, at, dest) {
       let ctx: AudioContext | null = null;
       try { ctx = getCtx(); } catch { ctx = null; }
       if (!ctx) return;
       try {
-        const t0 = ctx.currentTime;
+        const t0 = at ?? ctx.currentTime;
         const master = ctx.createGain();
         master.gain.value = MASTER * Math.min(1, 0.5 + size * 0.4);
-        master.connect(ctx.destination);
+        master.connect(dest ?? ctx.destination);
 
         const thump = ctx.createOscillator();
         const tg = ctx.createGain();

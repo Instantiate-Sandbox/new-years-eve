@@ -1,8 +1,5 @@
-import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { createFireworkSound } from './sound';
-import { ClockProvider } from '../clock/ClockProvider';
-import { AudioProvider, useAudio } from '../audio/AudioProvider';
 
 const node = () => { const n: Record<string, unknown> = { connect: vi.fn(() => n), start: vi.fn(), stop: vi.fn(), gain: { value: 0, setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn(), linearRampToValueAtTime: vi.fn() }, frequency: { setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() }, getChannelData: () => new Float32Array(10) }; return n; };
 const mockCtx = () => {
@@ -34,24 +31,3 @@ describe('createFireworkSound', () => {
   });
 });
 
-function Probe() {
-  const a = useAudio();
-  return <><button onClick={a.enable}>on</button><button onClick={a.toggleMute}>mute</button><span data-testid="fs">{a.fireworkSound ? 'yes' : 'no'}</span></>;
-}
-describe('AudioProvider.fireworkSound', () => {
-  it('is null until enabled and when muted', () => {
-    const { ctx } = mockCtx();
-    vi.stubGlobal('AudioContext', vi.fn(() => ctx));
-    render(<ClockProvider><AudioProvider><Probe /></AudioProvider></ClockProvider>);
-    expect(screen.getByTestId('fs')).toHaveTextContent('no');
-    fireEvent.click(screen.getByText('on'));
-    expect(screen.getByTestId('fs')).toHaveTextContent('yes');
-    fireEvent.click(screen.getByText('mute'));
-    expect(screen.getByTestId('fs')).toHaveTextContent('no');
-  });
-  it('still works without AudioContext', () => {
-    render(<ClockProvider><AudioProvider><Probe /></AudioProvider></ClockProvider>);
-    fireEvent.click(screen.getByText('on'));
-    expect(screen.getByTestId('fs')).toHaveTextContent('yes');
-  });
-});

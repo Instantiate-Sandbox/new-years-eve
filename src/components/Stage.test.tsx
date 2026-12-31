@@ -34,7 +34,7 @@ describe('Stage in every phase (AC1)', () => {
     vi.stubGlobal('AudioContext', vi.fn());
     at(new Date(2026, 11, 31, 21, 1));
     render(<App />);
-    expect(screen.getByRole('button', { name: /start sound/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /turn on sound/i })).toBeInTheDocument();
   });
   it('countdown overlay still shows the number', () => {
     at(new Date(2026, 11, 31, 23, 59, 30));
