@@ -36,3 +36,7 @@ Task 4 done: axe tests in `src/a11y.test.tsx` already scan every phase (banner p
 
 ## Resume here
 Implement complete. Next phase: verify.
+
+Verify done: all repo.yaml checks pass; see verify.md.
+## Resume here
+Verify complete. Next phase: review (open PR). Real-browser check still needed.
