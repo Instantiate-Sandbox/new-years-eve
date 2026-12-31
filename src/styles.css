@@ -1,0 +1,51 @@
+:root {
+  --navy: #0b1030;
+  --indigo: #2a2f7a;
+  --gold: #ffb347;
+  --pink: #ff4f8b;
+  --text: #f4f4ff;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--navy); color: var(--text); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ticker { position: sticky; top: 0; z-index: 5; display: flex; gap: .75rem; justify-content: center; align-items: baseline; padding: .6rem 1rem; background: var(--indigo); color: var(--text); }
+.ticker-time { font-variant-numeric: tabular-nums; font-size: 1.4rem; color: var(--gold); }
+.accordion { display: flex; flex-direction: column; }
+.panel h2 { margin: 0; }
+.panel > h2 > button { width: 100%; text-align: left; background: #141a4d; color: var(--text); border: 0; border-bottom: 1px solid var(--indigo); padding: .9rem 1rem; font-size: 1rem; cursor: pointer; }
+.panel.open > h2 > button { background: var(--indigo); }
+.panel > h2 > button:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+.num { display: inline-block; min-width: 1.6rem; color: var(--gold); font-weight: 700; }
+.panel-body { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; min-height: calc(100vh - 12rem); padding: 2rem; }
+.panel-anim .panel-body { animation: fadein .4s; }
+@keyframes fadein { from { opacity: 0; } }
+.panel-body[hidden] { display: none; }
+.panel-art .art { width: 100%; max-height: 70vh; }
+.panel-text h3 { font-size: clamp(2rem, 5vw, 4rem); margin: 0 0 1rem; color: var(--gold); }
+.panel-text p { font-size: clamp(1.1rem, 2vw, 1.6rem); line-height: 1.5; }
+@media (max-width: 700px) { .panel-body { grid-template-columns: 1fr; padding: 1rem; } }
+.art-pulse { animation: pulse 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes pulse { 50% { opacity: .55; } }
+.plug { display: flex; flex-direction: column; align-items: center; gap: .4rem; padding: 2rem 1rem; text-align: center; }
+.plug a, .greeting a { color: var(--gold); }
+.show { position: fixed; inset: 0; background: radial-gradient(circle at 50% 100%, var(--indigo), var(--navy)); overflow: hidden; }
+.show-canvas, .show-fallback { position: absolute; inset: 0; width: 100%; height: 100%; }
+.show-fallback { background: radial-gradient(circle at 50% 40%, rgba(255,79,139,.4), transparent 50%); }
+.harbour { position: absolute; left: 0; bottom: 0; width: 100%; height: 55%; }
+.countdown, .happy, .greeting { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 1rem; background: radial-gradient(circle at 50% 40%, var(--indigo), var(--navy)); }
+.countdown-number { font-size: clamp(8rem, 40vw, 30rem); font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; line-height: 1; }
+.happy h1, .greeting h1 { font-size: clamp(2.5rem, 8vw, 6rem); margin: 1rem 0; color: var(--gold); }
+@media (prefers-reduced-motion: reduce) { .art-pulse { animation: none; } .panel-anim .panel-body { animation: none; } }
+.sound-button { position: fixed; right: 1rem; bottom: 1rem; z-index: 10; background: var(--gold); color: var(--navy); border: 0; border-radius: 999px; padding: .8rem 1.2rem; font-weight: 700; cursor: pointer; }
+.mini-player { position: fixed; right: 1rem; bottom: 1rem; z-index: 10; max-width: 20rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; background: rgba(11,16,48,.9); border: 1px solid var(--indigo); border-radius: 12px; padding: .6rem .8rem; font-size: .85rem; }
+.mini-player p { margin: 0; flex-basis: 100%; }
+.mini-player button { background: var(--indigo); color: var(--text); border: 0; border-radius: 6px; padding: .3rem .7rem; cursor: pointer; }
+.credits { font-size: .75rem; opacity: .75; }
+.testmode { position: fixed; left: 1rem; bottom: 1rem; z-index: 20; }
+.testmode-button { background: rgba(11,16,48,.7); color: var(--text); border: 1px solid var(--indigo); border-radius: 50%; width: 40px; height: 40px; cursor: pointer; opacity: .5; }
+.testmode-button:hover, .testmode-button:focus-visible { opacity: 1; }
+.testmode-prompt, .testmode-panel { display: flex; flex-direction: column; gap: .5rem; background: rgba(11,16,48,.95); border: 1px solid var(--gold); border-radius: 12px; padding: .8rem; max-width: 22rem; }
+.testmode-badge { color: var(--pink); }
+.testmode-presets { display: flex; flex-wrap: wrap; gap: .3rem; }
+.testmode button { cursor: pointer; }
