@@ -62,7 +62,8 @@ export function AudioProvider({ children, tracks = defaultTracks }: { children: 
 
   const value: AudioCtx = {
     show,
-    available: tracks.length > 0,
+    // Synthesised firework sounds need no tracks, only WebAudio.
+    available: tracks.length > 0 || typeof AudioContext !== 'undefined',
     enabled,
     enable: () => {
       setEnabled(true);

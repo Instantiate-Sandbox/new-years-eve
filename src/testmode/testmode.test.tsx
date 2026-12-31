@@ -43,7 +43,7 @@ describe('test mode', () => {
     expect(view(container)).toBe('midnight');
     slide(new Date(2026, 11, 31, 12));
     expect(view(container)).toBe('page');
-    expect(screen.getAllByRole('button', { name: /^\d+ / }).length).toBe(10);
+    expect(screen.getByRole('region', { name: 'Australian stories' })).toBeInTheDocument();
   });
   it('time is frozen in test mode', () => {
     render(<App />);

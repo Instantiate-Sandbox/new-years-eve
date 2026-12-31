@@ -1,11 +1,10 @@
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { useReducedMotion } from './hooks/useReducedMotion';
 import { ClockProvider, useNow } from './clock/ClockProvider';
 import { getPhase, type Phase } from './timeline';
 import { Ticker } from './components/Ticker';
-import { Accordion } from './components/Accordion';
 import { Plug } from './components/Plug';
-import { ShowView } from './views/ShowView';
+import { Stage } from './components/Stage';
 import { CountdownView } from './views/CountdownView';
 import { HappyView } from './views/HappyView';
 import { GreetingView } from './views/GreetingView';
@@ -22,7 +21,7 @@ export function AppView() {
   const phase = getPhase(useNow());
   return (
     <>
-      <PhaseView phase={phase} />
+      <Stage phase={phase}>{overlayFor(phase)}</Stage>
       <TestMode />
       <SoundButton />
       <MiniPlayer />
@@ -30,20 +29,19 @@ export function AppView() {
   );
 }
 
-function PhaseView({ phase }: { phase: Phase }) {
+function overlayFor(phase: Phase): ReactNode {
   switch (phase) {
-    case 'family': return <ShowView key="family" show="family" />;
-    case 'midnight': return <ShowView key="midnight" show="midnight" />;
     case 'countdown': return <CountdownView />;
     case 'happy': return <HappyView />;
     case 'greeting': return <GreetingView />;
+    case 'family':
+    case 'midnight': return null;
     default:
       return (
-        <div data-view="page">
+        <>
           <Ticker />
-          <main><Accordion /></main>
           <Plug />
-        </div>
+        </>
       );
   }
 }
