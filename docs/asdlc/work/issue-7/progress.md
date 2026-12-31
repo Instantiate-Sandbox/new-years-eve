@@ -12,5 +12,10 @@ Intake done (issue rewritten, labels set to asdlc:feature + asdlc:clarify, REQ-7
 
 ## Clarify (round 1 answered)
 - All answers merged in qa.md. New scope: family show 21:00-21:05, big countdown from 23:30, music-not-playing bug. Marked READY; REQ-7 status set to ready.
+
+
+## Spec
+- spec.md written. Found: tracks.ts is empty, so music never played (synth music assumed). Family show 21:05, countdown from 23:30.
+
 ## Resume here
-Clarify complete. Next phase: spec.
+Spec done. Next phase: plan.
