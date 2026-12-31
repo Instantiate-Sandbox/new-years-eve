@@ -35,3 +35,9 @@ Implement complete (Tasks 1–11). Next phase: verify/review.
 Verify complete. Next phase: review.
 - Feedback applied: deploy/pages.yml deleted (person added .github/workflows/pages.yml; Pages set to Actions, so that Needs-human item is resolved). Music tracks stay empty by decision.
 - review: inline foreground review of the diff (timeline, clock, engine, show view, test mode) found no blocking issues. Remaining Needs human: brand assets, visual check of the show (no browser here).
+
+## Release
+- PR #4 merged 2026-12-31. main ci run 52905248792: success. No release-please/release PR (none configured; no tags by design).
+- Deploy: GitHub Pages run 52905248835 succeeded → https://instantiate-sandbox.github.io/new-years-eve/
+- Tests: 67 passed. Coverage: coverage.min is 0 and no coverage command/artifact is configured, so the gate is trivially met.
+- Still open (not blocking): brand assets, music tracks, visual check of the show.
