@@ -1,7 +1,7 @@
 # Progress: issue 18
 
 ## Resume here
-Release complete.
+Release complete. Retro done.
 
 ## Log
 - intake: issue rewritten, classified chore, labels updated (asdlc:chore, asdlc:clarify). No new REQ.
