@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { SPEEDS, useClockControl, useNow } from '../clock/ClockProvider';
+import { useReplayControl } from '../fireworks/useReplay';
 import { getBoundaries, getPhase, type Phase } from '../timeline';
 
 export const TEST_END = () => new Date(2027, 0, 1, 1, 0, 0).getTime();
@@ -29,6 +30,8 @@ export function TestPanel({ onExit }: { onExit: () => void }) {
   const min = getBoundaries().noon.getTime();
   const max = TEST_END();
   const phase = getPhase(now);
+  const replay = useReplayControl();
+  const canReplay = phase === 'happy' || phase === 'greeting';
   return (
     <section className="testmode-panel" aria-label="Test mode controls">
       <div className="testmode-head">
@@ -61,6 +64,7 @@ export function TestPanel({ onExit }: { onExit: () => void }) {
               <button key={label} type="button" onClick={() => setSimulated(d)}>{label}</button>
             ))}
           </div>
+          <button type="button" disabled={!canReplay || !replay} onClick={() => replay?.force()}>Replay fireworks</button>
         </>
       )}
       <button type="button" onClick={() => { setSimulated(null); onExit(); }}>Exit test mode</button>

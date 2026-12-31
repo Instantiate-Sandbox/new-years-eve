@@ -191,3 +191,15 @@ describe('rising shells and slower bursts (issue 14)', () => {
     expect(fresh.shells().length).toBeGreaterThan(0);
   });
 });
+
+describe('isEmpty', () => {
+  it('is true before any launch and after everything has died, false mid-show', () => {
+    const script = [{ t: 2000, x: 0.5, y: 0.3, kind: 'peony' as const, color: '#fff', size: 1 }];
+    const e = createEngine(script as never);
+    expect(e.isEmpty()).toBe(true);
+    e.stepTo(2500);
+    expect(e.isEmpty()).toBe(false);
+    e.stepTo(2000 + MAX_LIFE_MS + 100);
+    expect(e.isEmpty()).toBe(true);
+  });
+});
