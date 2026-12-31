@@ -9,9 +9,9 @@ const viewOf = (phase: Phase) => (phase === 'before' || phase === 'day' || phase
 export function Stage({ phase, children }: { phase: Phase; children?: ReactNode }) {
   return (
     <div className="stage" data-view={viewOf(phase)}>
+      {children}
       <Carousel />
       {(phase === 'family' || phase === 'midnight') && <Fireworks key={phase} show={phase} />}
-      {children}
     </div>
   );
 }

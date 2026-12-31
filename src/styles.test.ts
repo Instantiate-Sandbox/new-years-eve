@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const css = fs.readFileSync(path.resolve(__dirname, 'styles.css'), 'utf8');
+const brand = fs.readFileSync(path.resolve(__dirname, 'brand.css'), 'utf8');
 const rule = (sel: string) => {
   const m = css.match(new RegExp(`(^|\\n)${sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\{([^}]*)\\}`));
   return m ? m[2] : '';
@@ -13,7 +14,7 @@ function lum(hex: string) {
   return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 }
 const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
-const token = (name: string) => css.match(new RegExp(`${name}:\\s*(#[0-9a-fA-F]{6})`))![1];
+const token = (name: string) => brand.match(new RegExp(`${name}:\\s*(#[0-9a-fA-F]{6})`))![1];
 
 describe('responsive CSS (AC13)', () => {
   it('uses viewport-unit layout for the carousel', () => {
@@ -27,8 +28,9 @@ describe('responsive CSS (AC13)', () => {
   });
   it('respects safe-area insets', () => expect(css).toMatch(/env\(safe-area-inset-bottom\)/));
   it('has 44px arrow buttons', () => {
-    expect(rule('.carousel-btn')).toMatch(/min-width:\s*44px/);
-    expect(rule('.carousel-btn')).toMatch(/min-height:\s*44px/);
+    expect(rule('.carousel-btn')).toMatch(/min-width:\s*var\(--tap-target\)/);
+    expect(rule('.carousel-btn')).toMatch(/min-height:\s*var\(--tap-target\)/);
+    expect(brand).toMatch(/--tap-target:\s*44px/);
   });
   it('has a visible focus style', () => expect(css).toMatch(/:focus-visible\s*\{[^}]*outline/));
   it('fireworks canvas ignores pointer events', () => expect(rule('.fireworks-canvas, .show-fallback')).toMatch(/pointer-events:\s*none/));
@@ -40,14 +42,36 @@ describe('responsive CSS (AC13)', () => {
   });
 });
 
-describe('contrast (AC14)', () => {
-  it('card text on card background is at least 4.5:1', () => {
-    expect(ratio(token('--card-fg'), token('--card-bg'))).toBeGreaterThanOrEqual(4.5);
+describe('contrast (AC14, AC 3.3)', () => {
+  it('ink on raised surface (cards) is at least 4.5:1', () => {
+    expect(ratio(token('--ink'), token('--surface-raised'))).toBeGreaterThanOrEqual(4.5);
   });
-  it('links on the card are at least 4.5:1', () => {
-    expect(ratio(token('--card-link'), token('--card-bg'))).toBeGreaterThanOrEqual(4.5);
+  it('muted ink and links on the raised surface are at least 4.5:1', () => {
+    expect(ratio(token('--ink-muted'), token('--surface-raised'))).toBeGreaterThanOrEqual(4.5);
+    expect(ratio(token('--primary-text'), token('--surface-raised'))).toBeGreaterThanOrEqual(4.5);
   });
-  it('heading gold on the card is at least 4.5:1', () => {
-    expect(ratio(token('--gold'), token('--card-bg'))).toBeGreaterThanOrEqual(4.5);
+  it('white text on the primary button is at least 4.5:1', () => {
+    expect(ratio(token('--on-primary'), token('--primary'))).toBeGreaterThanOrEqual(4.5);
+  });
+  it.each([['white', 255], ['black', 0]])('countdown text over its scrim stays at least 4.5:1 on a %s backdrop', (_n, v) => {
+    const a = Number(brand.match(/--scrim-alpha:\s*([0-9.]+)/)![1]);
+    const navy = [1, 3, 5].map((i) => parseInt(token('--navy').slice(i, i + 2), 16));
+    const blend = '#' + navy.map((c) => Math.round(c * a + v * (1 - a)).toString(16).padStart(2, '0')).join('');
+    expect(ratio(token('--ink'), blend)).toBeGreaterThanOrEqual(4.5);
+  });
+  it('the scrim token matches the alpha used for the calculation', () => {
+    expect(brand).toMatch(/--scrim:\s*rgb\(14 27 56 \/ 0\.82\)/);
+  });
+});
+
+describe('hero countdown CSS (AC 3.1)', () => {
+  it('scales digits with clamp() and centres them', () => {
+    expect(css).toMatch(/\.countdown-hms\s*\{[^}]*--digit-size:\s*clamp\(/);
+    expect(css).toMatch(/\.countdown-digits\s*\{[^}]*font-size:\s*var\(--digit-size\)/);
+    expect(rule('.overlay')).toMatch(/align-items:\s*center/);
+    expect(rule('.overlay')).toMatch(/justify-content:\s*center/);
+  });
+  it('has a landscape-phone rule so the digits fit the short viewport', () => {
+    expect(css).toMatch(/@media \(orientation: landscape\) and \(max-height: 500px\)/);
   });
 });

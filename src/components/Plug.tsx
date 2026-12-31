@@ -3,11 +3,11 @@ import logo from '../assets/logo.svg';
 
 export function Plug() {
   return (
-    <footer className="plug">
-      <img src={logo} alt="Instantiate" height={32} />
+    <div className="plug">
+      <img className="brand-logo" src={logo} alt="Instantiate" />
       <p>Build your own app with Instantiate.</p>
       <a href="https://instantiate.com.au" target="_blank" rel="noopener noreferrer">instantiate.com.au</a>
       <Credits />
-    </footer>
+    </div>
   );
 }

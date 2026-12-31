@@ -2,15 +2,10 @@ import { render, screen, act } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 const drawSpy = vi.fn();
-vi.mock('./draw', () => ({ draw: (...a: unknown[]) => drawSpy(...a) }));
-const play = vi.fn();
-let sound: { play: typeof play } | null = null;
-vi.mock('../audio/AudioProvider', () => ({ useAudio: () => ({ fireworkSound: sound }) }));
+vi.mock('./draw', async (orig) => ({ ...(await orig<object>()), draw: (...a: unknown[]) => drawSpy(...a) }));
 
 import { ClockProvider } from '../clock/ClockProvider';
 import { Fireworks } from './Fireworks';
-import { buildScript } from './script';
-import { MIDNIGHT_SHOW_MS } from '../timeline';
 
 let rafCb: FrameRequestCallback | null = null;
 const cancel = vi.fn();
@@ -18,8 +13,7 @@ const tree = (show: 'family' | 'midnight') => <ClockProvider><Fireworks show={sh
 const frame = () => act(() => { rafCb!(0); });
 
 beforeEach(() => {
-  drawSpy.mockClear(); play.mockClear(); cancel.mockClear();
-  sound = { play };
+  drawSpy.mockClear(); cancel.mockClear();
   vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval', 'performance'] });
   vi.setSystemTime(new Date(2027, 0, 1, 0, 0, 0));
   vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => { rafCb = cb; return 7; });
@@ -42,35 +36,11 @@ describe('Fireworks overlay', () => {
     act(() => { vi.advanceTimersByTime(2000); });
     expect(container.querySelector('canvas')).toBe(c);
   });
-  it('plays one sound per launch crossed', () => {
-    render(tree('midnight'));
-    act(() => { vi.advanceTimersByTime(20000); });
-    frame();
-    const expected = buildScript('midnight', MIDNIGHT_SHOW_MS).filter((l) => l.t - 500 <= 20000).length;
-    expect(expected).toBeGreaterThan(0);
-    expect(play).toHaveBeenCalledTimes(expected);
-    frame();
-    expect(play).toHaveBeenCalledTimes(expected);
-  });
-  it('does not replay sounds for launches before the join offset', () => {
-    vi.setSystemTime(new Date(2027, 0, 1, 0, 7, 30));
-    render(tree('midnight'));
-    frame();
-    expect(play.mock.calls.length).toBeLessThanOrEqual(2);
-  });
-  it('plays nothing when sound is off or reduced motion is on (AC11)', () => {
-    sound = null;
-    render(tree('midnight'));
-    act(() => { vi.advanceTimersByTime(20000); });
-    frame();
-    expect(play).not.toHaveBeenCalled();
-  });
-  it('is silent under reduced motion', () => {
+  it('draws every frame with the reduced-motion flag', () => {
     vi.stubGlobal('matchMedia', (q: string) => ({ matches: true, media: q, addEventListener() {}, removeEventListener() {} }));
     render(tree('midnight'));
     act(() => { vi.advanceTimersByTime(20000); });
     frame();
-    expect(play).not.toHaveBeenCalled();
     expect(drawSpy.mock.calls[0][2]).toBe(true);
   });
   it('cancels the animation frame on unmount', () => {

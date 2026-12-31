@@ -19,7 +19,8 @@ describe('App routing', () => {
     ['day', new Date(2026, 11, 31, 15), 'page'],
     ['family', new Date(2026, 11, 31, 21, 1), 'family'],
     ['evening', new Date(2026, 11, 31, 22), 'page'],
-    ['countdown', new Date(2026, 11, 31, 23, 59, 30), 'countdown'],
+    ['countdown', new Date(2026, 11, 31, 23, 45), 'countdown'],
+    ['final', new Date(2026, 11, 31, 23, 59, 30), 'final'],
     ['midnight', new Date(2027, 0, 1, 0, 1), 'midnight'],
     ['happy', new Date(2027, 0, 1, 3), 'happy'],
     ['greeting', new Date(2027, 0, 2, 0, 0), 'greeting'],
@@ -52,11 +53,11 @@ describe('App routing', () => {
     expect(container.querySelector('.plug')).toBeNull();
   });
 
-  it('family show returns to the page at 21:03', () => {
-    at(2026, 11, 31, 21, 2, 59, 900);
+  it('family show returns to the page at 21:05', () => {
+    at(2026, 11, 31, 21, 4, 59, 900);
     const { container } = render(<App />);
     expect(view(container)).toBe('family');
-    act(() => { at(2026, 11, 31, 21, 3, 0, 0); vi.advanceTimersByTime(250); });
+    act(() => { at(2026, 11, 31, 21, 5, 0, 0); vi.advanceTimersByTime(250); });
     expect(view(container)).toBe('page');
   });
 });

@@ -34,7 +34,7 @@ describe('Stage in every phase (AC1)', () => {
     vi.stubGlobal('AudioContext', vi.fn());
     at(new Date(2026, 11, 31, 21, 1));
     render(<App />);
-    expect(screen.getByRole('button', { name: /start sound/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /turn on sound/i })).toBeInTheDocument();
   });
   it('countdown overlay still shows the number', () => {
     at(new Date(2026, 11, 31, 23, 59, 30));
@@ -56,7 +56,7 @@ describe('Fireworks windows (AC8)', () => {
   });
   it.each([
     ['20:59:00', new Date(2026, 11, 31, 20, 59)],
-    ['21:03:00', new Date(2026, 11, 31, 21, 3, 0)],
+    ['21:05:00', new Date(2026, 11, 31, 21, 5, 0)],
     ['00:10:00', new Date(2027, 0, 1, 0, 10, 0)],
     ['day', new Date(2026, 11, 31, 15)],
   ])('no canvas at %s', (_n, d) => {

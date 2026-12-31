@@ -1,5 +1,6 @@
 import { useNow } from '../clock/ClockProvider';
 import { msToMidnight } from '../timeline';
+import logo from '../assets/logo.svg';
 
 export function formatHMS(ms: number): string {
   const s = Math.floor(Math.max(0, ms) / 1000);
@@ -15,6 +16,7 @@ export function Ticker() {
   const live = `${minutes} ${minutes === 1 ? 'minute' : 'minutes'} until midnight`;
   return (
     <header className="ticker">
+      <img className="brand-logo" src={logo} alt="Instantiate" />
       <span>Countdown to midnight</span>{' '}
       <strong className="ticker-time" aria-hidden="true">{formatHMS(ms)}</strong>
       <span className="visually-hidden" aria-live="polite">{live}</span>

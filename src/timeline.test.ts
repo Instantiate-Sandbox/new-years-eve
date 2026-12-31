@@ -12,8 +12,9 @@ const boundaries: [string, Date, Phase, Phase][] = [
   ['noon', d(11, 31, 12), 'before', 'day'],
   ['9pm', d(11, 31, 21), 'day', 'family'],
   ['family end', t(d(11, 31, 21), FAMILY_SHOW_MS), 'family', 'evening'],
-  ['23:59', d(11, 31, 23, 59), 'evening', 'countdown'],
-  ['midnight', new Date(2027, 0, 1), 'countdown', 'midnight'],
+  ['23:30', d(11, 31, 23, 30), 'evening', 'countdown'],
+  ['23:59', d(11, 31, 23, 59), 'countdown', 'final'],
+  ['midnight', new Date(2027, 0, 1), 'final', 'midnight'],
   ['midnight end', t(new Date(2027, 0, 1), MIDNIGHT_SHOW_MS), 'midnight', 'happy'],
   ['2 Jan', new Date(2027, 0, 2), 'happy', 'greeting'],
 ];
@@ -34,6 +35,14 @@ describe('getPhase boundaries', () => {
   });
   it('boundaries exposes all', () => {
     expect(Object.keys(getBoundaries()).length).toBeGreaterThanOrEqual(7);
+  });
+});
+
+describe('family show window (AC 1.7)', () => {
+  it('is 21:00:00 to 21:05:00', () => {
+    expect(FAMILY_SHOW_MS).toBe(300_000);
+    expect(getPhase(d(11, 31, 21, 4, 59, 999))).toBe('family');
+    expect(getPhase(d(11, 31, 21, 5))).toBe('evening');
   });
 });
 

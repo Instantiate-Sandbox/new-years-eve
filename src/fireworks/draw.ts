@@ -1,5 +1,8 @@
 import type { Particle } from './engine';
 
+/** Instantiate brand firework colours: electric, soft blue, ember, emerald and white (see brand.css). */
+export const FIREWORK_COLORS = ['#3b74ff', '#8dabff', '#f6956b', '#20c588', '#ffffff'];
+
 /** Draws normalised particles onto the canvas. `dpr` scales sprite sizes for high-density screens. */
 export function draw(ctx: CanvasRenderingContext2D, particles: Particle[], reduced: boolean, dpr = 1) {
   const w = ctx.canvas.width;

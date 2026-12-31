@@ -70,10 +70,10 @@ describe('audio UI', () => {
   it('does not play until enabled; then shows the player', async () => {
     render(<Harness />);
     expect(play).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByText('Tap to start sound'));
+    fireEvent.click(screen.getByText('Turn on sound'));
     await act(async () => {});
     expect(play).toHaveBeenCalled();
-    expect(screen.queryByText('Tap to start sound')).toBeNull();
+    expect(screen.queryByText('Turn on sound')).toBeNull();
     expect(screen.getByText('T-f1')).toBeInTheDocument();
     expect(screen.getByText(/A-f1/)).toBeInTheDocument();
     expect(screen.getByText(/CC0/)).toBeInTheDocument();
@@ -81,7 +81,7 @@ describe('audio UI', () => {
   it('shows a message and keeps going when play is rejected', async () => {
     play.mockRejectedValue(new Error('blocked'));
     render(<Harness />);
-    fireEvent.click(screen.getByText('Tap to start sound'));
+    fireEvent.click(screen.getByText('Turn on sound'));
     await act(async () => {});
     expect(screen.getByRole('status')).toHaveTextContent(/continues without sound/);
     expect(screen.getByRole('button', { name: 'Mute' })).toBeInTheDocument();
@@ -89,6 +89,6 @@ describe('audio UI', () => {
   it('no button outside shows', () => {
     vi.setSystemTime(new Date(2026, 11, 31, 15));
     render(<Harness />);
-    expect(screen.queryByText('Tap to start sound')).toBeNull();
+    expect(screen.queryByText('Turn on sound')).toBeNull();
   });
 });
