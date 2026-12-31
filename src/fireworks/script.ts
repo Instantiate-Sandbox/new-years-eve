@@ -1,7 +1,9 @@
-export type Launch = { t: number; x: number; y: number; color: string; kind: 'peony' | 'willow' | 'ring' };
+export type Intensity = 'subdued' | 'full';
+export type Launch = { t: number; x: number; y: number; color: string; size: number; kind: 'peony' | 'willow' | 'ring' | 'chrysanthemum' | 'palm' | 'crackle' };
 
 const COLORS = ['#ffb347', '#ff4f8b', '#ffffff', '#7ad7ff', '#b28dff', '#8cff9e'];
-const KINDS: Launch['kind'][] = ['peony', 'willow', 'ring'];
+const KINDS: Launch['kind'][] = ['peony', 'willow', 'ring', 'chrysanthemum', 'palm', 'crackle'];
+const SOFT_KINDS: Launch['kind'][] = ['peony', 'willow', 'ring'];
 
 export function mulberry32(seed: number): () => number {
   let a = seed >>> 0;
@@ -15,30 +17,33 @@ export function mulberry32(seed: number): () => number {
 }
 
 /** Deterministic launch list sorted by time. Coordinates are normalised 0..1 (y down). */
-export function buildScript(show: 'family' | 'midnight', lengthMs: number, seed = 2027): Launch[] {
+export function buildScript(show: 'family' | 'midnight', lengthMs: number, seed = 2027, intensity: Intensity = show === 'family' ? 'subdued' : 'full'): Launch[] {
   const rnd = mulberry32(seed + (show === 'family' ? 1 : 2));
   const out: Launch[] = [];
-  const family = show === 'family';
-  // family: sparse, low; midnight: dense with escalating density and a finale.
-  const gap = family ? 4000 : 1800;
-  const finaleStart = family ? lengthMs : lengthMs * 0.92;
+  const subdued = intensity === 'subdued';
+  // subdued: sparse, low, small bursts; full: dense with escalating density and a finale.
+  const gap = subdued ? 4000 : 1800;
+  const finaleStart = subdued ? lengthMs : lengthMs * 0.92;
   const end = lengthMs - 1;
   const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
+  const kinds = subdued ? SOFT_KINDS : KINDS;
+  const size = () => (subdued ? 0.6 + rnd() * 0.2 : 0.95 + rnd() * 0.5);
   for (let t = 1000; t < finaleStart; t += gap * (0.6 + rnd() * 0.8)) {
-    const n = family ? 1 : 1 + Math.floor((t / lengthMs) * 3);
+    const n = subdued ? 1 : 1 + Math.floor((t / lengthMs) * 3);
     for (let i = 0; i < n; i++) {
       out.push({
         t: Math.min(end, Math.floor(t + i * 150)),
         x: 0.1 + rnd() * 0.8,
-        y: family ? 0.35 + rnd() * 0.2 : 0.12 + rnd() * 0.35,
+        y: subdued ? 0.35 + rnd() * 0.2 : 0.12 + rnd() * 0.35,
         color: pick(COLORS),
-        kind: pick(KINDS),
+        kind: pick(kinds),
+        size: size(),
       });
     }
   }
-  if (!family) {
+  if (!subdued) {
     for (let t = finaleStart; t < end - 3000; t += 120) {
-      out.push({ t: Math.floor(t), x: rnd(), y: 0.1 + rnd() * 0.4, color: pick(COLORS), kind: pick(KINDS) });
+      out.push({ t: Math.floor(t), x: rnd(), y: 0.1 + rnd() * 0.4, color: pick(COLORS), kind: pick(kinds), size: size() });
     }
   }
   return out.sort((a, b) => a.t - b.t);
