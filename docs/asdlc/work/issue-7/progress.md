@@ -59,3 +59,6 @@ Repro tests were run against the unchanged `Fireworks.tsx` before any fix:
 - Real-device check on a phone, a tablet and a desktop (portrait and landscape, iOS Safari audio resume). Browsers and devices are not available in this worker; the fireworks root cause on a real phone is only partly reproduced (stale canvas size is confirmed in jsdom; GPU or battery-saver limits cannot be checked).
 - Music is a synthesised score (no licensed tracks exist). If real music is wanted, supply CC0/CC-BY files and add them to `src/content/tracks.ts` and `CREDITS.md`.
 - Issue author is `instantiate-build`, not a trusted login; scope was confirmed by shaundomingo in clarify.
+
+## Review
+- PR opened: https://github.com/Instantiate-Sandbox/new-years-eve/pull/8
