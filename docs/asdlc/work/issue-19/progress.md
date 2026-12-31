@@ -25,3 +25,6 @@ Self-reviewed the diff (small: CSS, one `<p>`, tests) against spec ACs; no issue
 - main ci: success (run 52967924610). coverage.min = 0, so the threshold is met.
 - Deploy to GitHub Pages: success, https://github.com/Instantiate-Sandbox/new-years-eve/actions/runs/52967924602
 - Still open from verify.md: real-phone layout check (human).
+
+## Learn phase · 2026-12-31
+Memory PR #21 (asdlc:memory) opened with 3 lessons. No REQ file exists for issue 19, so none marked built.
