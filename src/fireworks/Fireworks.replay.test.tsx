@@ -25,7 +25,7 @@ const onSettled = vi.fn();
 const tree = () => <ClockProvider><Fireworks show="midnight" mode="replay" onWindowEnd={onWindowEnd} onSettled={onSettled} /></ClockProvider>;
 /** Advance the fake clock by ms, then run one animation frame. */
 const tick = (ms: number) => act(() => { vi.advanceTimersByTime(ms); rafCb?.(0); });
-const lastStep = () => stepSpy.mock.calls.at(-1)![0] as number;
+const lastStep = () => stepSpy.mock.calls[stepSpy.mock.calls.length - 1][0] as number;
 
 beforeEach(() => {
   [stepSpy, cancel, onWindowEnd, onSettled].forEach((f) => f.mockClear());
