@@ -19,3 +19,9 @@ Intake done (issue rewritten, labels set to asdlc:feature + asdlc:clarify, REQ-7
 
 ## Resume here
 Spec done. Next phase: plan.
+
+## Plan
+- plan.md written: 7 tasks (timeline, test clock, fireworks root cause, sound, hero countdown, brand, verify).
+
+## Resume here
+Plan done. Next phase: implement (start at Task 1).
