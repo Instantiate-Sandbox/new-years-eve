@@ -4,3 +4,6 @@ Intake done (issue rewritten, REQ-5 draft, labelled asdlc:clarify). Next phase: 
 
 ## Resume here
 Clarify done (qa.md READY, REQ-5 ready). Next phase: spec.
+
+## Resume here
+Spec done (spec.md written; restored qa.md Resolutions section that was deleted in the working tree). Next phase: plan.
