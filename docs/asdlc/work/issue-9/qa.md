@@ -35,5 +35,3 @@ Q1.4: No audio. Silent video autoplays in social previews and keeps the file sma
 Q1.5: 8 seconds, 1280x720, H.264 (yuv420p, faststart), 2 MB or less, 30 fps. (proposed default accepted)
 Q1.6: 1200x630, the harbour night scene with fireworks, the site's title text, and the existing brand palette and logo. (proposed default accepted)
 Q1.7: Title "Happy New Year from Sydney Harbour". Description "Countdown to midnight and may all your resolutions come through." (proposed default accepted)
-
-READY
