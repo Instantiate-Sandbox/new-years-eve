@@ -18,3 +18,5 @@ No small, test-reproducible cause found in `AudioProvider` (context created/resu
 Task 1 done: audio/sound/MiniPlayer/Credits/tracks removed, CSS, tests, README, CREDITS.md updated; lint, 233 tests, build pass.
 ## Resume here
 Next: Task 2 (dim overlay), then Task 3 (banner), Task 4 (a11y/docs).
+
+Task 2 done: DimOverlay (rendered inside Stage, not AppView, so z-index 2 sits inside the stage stacking context below the canvas z3).

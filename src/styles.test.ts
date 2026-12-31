@@ -75,3 +75,20 @@ describe('hero countdown CSS (AC 3.1)', () => {
     expect(css).toMatch(/@media \(orientation: landscape\) and \(max-height: 500px\)/);
   });
 });
+
+describe('fireworks dim overlay (issue 10)', () => {
+  it('is a click-through fixed layer between carousel and canvas', () => {
+    const r = rule('.fireworks-dim');
+    expect(r).toMatch(/pointer-events:\s*none/);
+    expect(r).toMatch(/background:\s*rgb\(0 0 0 \/ 0\.85\)/);
+    expect(r).toMatch(/opacity:\s*0/);
+    expect(r).toMatch(/transition:\s*opacity 1s/);
+    expect(r).toMatch(/z-index:\s*2\b/);
+    expect(rule('.fireworks-canvas, .show-fallback')).toMatch(/z-index:\s*3/);
+    expect(rule('.brand-footer')).toMatch(/z-index:\s*7/);
+  });
+  it('fades fully in when active and is instant under reduced motion', () => {
+    expect(rule('.fireworks-dim.is-active')).toMatch(/opacity:\s*1/);
+    expect(css).toMatch(/html\[data-reduced-motion="true"\] \.fireworks-dim\s*\{[^}]*transition:\s*none/);
+  });
+});

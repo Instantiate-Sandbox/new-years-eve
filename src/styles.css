@@ -44,6 +44,10 @@ a { color: var(--primary-text); }
 .carousel-dot[aria-current='true']::after { background: var(--primary-text); }
 
 /* Fireworks overlay */
+/* Sits in .stage: above the carousel, below the canvas (z 3). */
+.fireworks-dim { position: fixed; inset: 0; z-index: 2; background: rgb(0 0 0 / 0.85); opacity: 0; transition: opacity 1s; pointer-events: none; }
+.fireworks-dim.is-active { opacity: 1; }
+html[data-reduced-motion="true"] .fireworks-dim { transition: none; }
 .fireworks-canvas, .show-fallback { position: fixed; inset: 0; z-index: 3; width: 100vw; height: 100dvh; pointer-events: none; }
 .show-fallback { background: radial-gradient(circle at 50% 40%, var(--electric), transparent 50%); opacity: .4; }
 
