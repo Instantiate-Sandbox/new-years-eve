@@ -28,3 +28,6 @@ Implement complete. Next phase: verify/review (open PR).
 
 ## Resume here
 Verify done (lint, tests, build re-run green; verify.md current). Next phase: review (open PR).
+
+## Review
+PR opened for asdlc/issue-5 (see PR). Reviewer/human to do the visual checks listed under Needs human above.
