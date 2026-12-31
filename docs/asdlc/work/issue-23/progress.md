@@ -25,3 +25,10 @@ lint, 374 tests and build green (see verify.md). Browser/CPU checks remain under
 
 ## Review done
 Self-reviewed the diff inline (per feedback.md: no background agents). No blocking findings. PR opened from asdlc/issue-23. Needs human (non-blocking): real-device CPU and visual check of the replay.
+
+## Release done
+- PR #24 merged (2026-12-31). No release-please PR open; releases are the repo's Pages deploy.
+- main ci: success https://github.com/Instantiate-Sandbox/new-years-eve/actions/runs/52972951695
+- Deploy to GitHub Pages: success https://github.com/Instantiate-Sandbox/new-years-eve/actions/runs/52972951700
+- 374 tests green (verify.md). Coverage: repo.yaml coverage command is null, min 0, so the threshold is trivially met.
+- Needs human (non-blocking): real-device CPU and visual check of the replay.
