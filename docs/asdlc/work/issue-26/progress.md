@@ -21,3 +21,10 @@ Next phase: spec.
 
 ## Resume here
 Next phase: plan.
+
+## Plan
+- plan.md written: single task (CSS-only; reuse `.stage[data-replay='done']` as hook, no TS change).
+- Needs human (optional, non-blocking): real-browser visual check of replay stacking; the opaque lifted carousel may hide the dim entirely.
+
+## Resume here
+Next phase: implement.
