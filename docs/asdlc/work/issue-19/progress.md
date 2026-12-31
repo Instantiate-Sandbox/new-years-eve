@@ -19,3 +19,9 @@ Re-ran install, lint, test (317 passed), build: all ok. verify.md current. Resum
 
 ## Review phase · 2026-12-31
 Self-reviewed the diff (small: CSS, one `<p>`, tests) against spec ACs; no issues found. PR opened. Needs human: real-phone layout check (see verify.md).
+
+## Release phase · 2026-12-31
+- PR #20 merged (2026-12-31T12:51Z). No release PR or tags in this repo; release = GitHub Pages deploy.
+- main ci: success (run 52967924610). coverage.min = 0, so the threshold is met.
+- Deploy to GitHub Pages: success, https://github.com/Instantiate-Sandbox/new-years-eve/actions/runs/52967924602
+- Still open from verify.md: real-phone layout check (human).
