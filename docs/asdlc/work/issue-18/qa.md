@@ -22,5 +22,3 @@ Q1.1: "Happy New Year's Eve from Sydney, Australia!" (correct grammar, matches t
 Q1.2: Change it to "Happy New Year's Eve, and may all your resolutions come through" so the image doesn't contradict the title. (proposed default accepted)
 Q1.3: Yes: "Fireworks over Sydney Harbour and the Opera House at night, with the words Happy New Year's Eve from Sydney, Australia!". The scene stays; only the words change. (proposed default accepted)
 Q1.4: Wrap to two lines or shrink the font as needed, so nothing is clipped at 1200x630 and 1280x720. (proposed default accepted)
-
-READY
