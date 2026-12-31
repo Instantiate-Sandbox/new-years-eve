@@ -130,3 +130,30 @@ describe('banner (issue 10)', () => {
     expect(mobile).toMatch(/\.carousel-controls\s*\{[^}]*bottom:[^;]*var\(--banner-h\)/);
   });
 });
+
+describe('countdown mobile layout (issue 19)', () => {
+  const start = css.indexOf('@media (max-width: 600px) {');
+  const mobileBlock = (() => {
+    let i = css.indexOf('{', start), d = 0;
+    for (let j = i; j < css.length; j++) {
+      if (css[j] === '{') d++;
+      if (css[j] === '}' && --d === 0) return css.slice(i + 1, j);
+    }
+    return '';
+  })();
+  const rest = css.replace(mobileBlock, '');
+  const inBlock = (sel: string) => (mobileBlock.match(new RegExp(`(^|\\n)\\s*${sel.replace(/\./g, '\\.')}\\s*\\{([^}]*)\\}`)) || [])[2] || '';
+  it('top-aligns the countdown on mobile', () => expect(inBlock('.countdown')).toMatch(/justify-content:\s*flex-start/));
+  it('clears the ticker and the safe area', () => {
+    expect(inBlock('.countdown')).toMatch(/padding-top:[^;]*env\(safe-area-inset-top\)/);
+    expect(inBlock('.countdown')).toMatch(/padding-top:[^;]*var\(--ticker-h\)/);
+  });
+  it('leaves the base overlay centred and does not leak flex-start outside mobile', () => {
+    expect(rest).toMatch(/\.overlay\s*\{[^}]*justify-content:\s*center/);
+    expect(rest).not.toMatch(/\.countdown\s*\{[^}]*flex-start/);
+  });
+  it('does not target happy or greeting on mobile', () => expect(mobileBlock).not.toMatch(/\.(overlay|happy|greeting)[^{]*\{[^}]*flex-start/));
+  it('keeps the scrim within the viewport', () => expect(inBlock('.countdown-scrim')).toMatch(/max-width:\s*100%/));
+  it('keeps the compact landscape scrim padding', () => expect(css).toMatch(/max-height: 500px\) \{[^}]*\}?[\s\S]*?\.countdown-scrim \{ padding: var\(--space-3\) var\(--space-6\); \}/));
+  it('uses no !important in the mobile block', () => expect(mobileBlock).not.toMatch(/!important/));
+});

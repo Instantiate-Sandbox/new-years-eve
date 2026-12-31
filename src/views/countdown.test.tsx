@@ -1,4 +1,4 @@
-import { render, screen, act } from '@testing-library/react';
+import { render, screen, act, within } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import App from '../App';
 
@@ -78,5 +78,29 @@ describe('final minute (AC 3.2)', () => {
     at(2026, 11, 31, 23, 59, 10);
     render(<App />);
     expect(screen.getByText(/^Your time: /)).toBeInTheDocument();
+  });
+});
+
+describe('hero countdown message (issue 19)', () => {
+  const TXT = 'Stick around for the fireworks';
+  it.each([[23, 30, 0], [23, 45, 0], [23, 58, 59]])('shows the message at %i:%i:%i, readable by assistive tech', (hh, mm, ss) => {
+    at(2026, 11, 31, hh, mm, ss);
+    render(<App />);
+    expect(within(screen.getByTestId('countdown-hero')).getByText(TXT)).toBeInTheDocument();
+    const cta = screen.getByTestId('countdown-cta');
+    expect(cta).not.toHaveAttribute('aria-hidden');
+    expect(cta.closest('[aria-hidden="true"]')).toBeNull();
+    expect(screen.getByTestId('countdown-zone')).toHaveTextContent('Your time:');
+    expect(screen.getByTestId('countdown-hms').querySelectorAll('.countdown-digits')).toHaveLength(3);
+  });
+  it('keeps the live region unchanged', () => {
+    at(2026, 11, 31, 23, 30, 0);
+    const { container } = render(<App />);
+    expect(container.querySelector('[role="status"]')).toHaveTextContent(/^30 minutes until midnight$/);
+  });
+  it.each([[23, 59, 55], [0, 0, 5]])('is absent at %i:%i:%i', (hh, mm, ss) => {
+    at(hh === 0 ? 2027 : 2026, hh === 0 ? 0 : 11, hh === 0 ? 1 : 31, hh, mm, ss);
+    render(<App />);
+    expect(screen.queryByText(TXT)).toBeNull();
   });
 });

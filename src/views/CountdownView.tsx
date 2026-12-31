@@ -30,6 +30,7 @@ export function CountdownView() {
             </div>
           ))}
         </div>
+        <p className="countdown-cta" data-testid="countdown-cta">Stick around for the fireworks</p>
         <p className="countdown-zone" data-testid="countdown-zone">Your time: {zoneName()}</p>
         <span className="visually-hidden" role="status" aria-live="polite">{live}</span>
       </div>

@@ -76,6 +76,7 @@ html[data-reduced-motion="true"] .fireworks-dim { transition: none; }
 .countdown-unit { display: flex; flex-direction: column; align-items: center; min-width: 0; }
 .countdown-digits { font-size: var(--digit-size); line-height: 1; font-weight: var(--fw-heading); letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; color: var(--ink); }
 .countdown-unit-label { font-size: var(--text-label); text-transform: uppercase; letter-spacing: var(--tracking-label); font-weight: 700; color: var(--ink); }
+.countdown-cta { margin: var(--space-3) 0 0; font-size: var(--text-small); line-height: var(--lh-small); font-weight: 700; color: var(--ink); }
 .countdown-zone { margin: var(--space-3) 0 0; font-size: var(--text-small); line-height: var(--lh-small); color: var(--ink); }
 .countdown-number { font-size: clamp(8rem, 40vw, 30rem); font-weight: var(--fw-heading); letter-spacing: var(--tracking-display); color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1; }
 @media (orientation: landscape) and (max-height: 500px) {
@@ -96,13 +97,14 @@ html[data-reduced-motion="true"] .fireworks-dim { transition: none; }
 .testmode button[aria-pressed='true'] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
 
 @media (max-width: 600px) {
-  :root { --bar-h: calc(5.5rem + var(--footer-h)); --banner-h: 2.5rem; }
+  :root { --bar-h: calc(5.5rem + var(--footer-h)); --banner-h: 2.5rem; --ticker-h: 2.75rem; }
   /* Mobile stacking, bottom to top: footer, plug bar (--bar-h), banner strip (--banner-h), carousel controls, card. */
   .banner { left: 0; right: 0; bottom: var(--bar-h); text-align: center; padding-bottom: env(safe-area-inset-bottom); border-radius: 0; border-left: 0; border-right: 0; }
   .carousel-controls { bottom: calc(var(--bar-h) + var(--banner-h) + var(--space-3) + env(safe-area-inset-bottom)); }
   .carousel-card { left: 0; right: 0; max-width: none; bottom: calc(var(--bar-h) + var(--banner-h) + 4rem + env(safe-area-inset-bottom)); border-radius: var(--radius-card) var(--radius-card) 0 0; padding: var(--space-4); max-height: 45dvh; overflow-y: auto; }
   .carousel-dots { display: none; }
-  .countdown-scrim { padding: var(--space-4); }
+  .countdown { justify-content: flex-start; padding-top: calc(var(--ticker-h) + var(--space-3) + env(safe-area-inset-top)); }
+  .countdown-scrim { padding: var(--space-4); width: 100%; max-width: 100%; }
   .testmode-panel { max-height: 60dvh; overflow-y: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
