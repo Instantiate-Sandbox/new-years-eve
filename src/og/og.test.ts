@@ -22,7 +22,7 @@ describe('og tags', () => {
     expect(metaContent('og:title')).toBe('Happy New Year from Sydney Harbour');
     expect(metaContent('og:description')).toBe('Countdown to midnight and may all your resolutions come through.');
     expect(metaContent('og:type')).toBe('website');
-    expect(metaContent('og:url')).toBe('https://new-years-eve.instantiate.app/');
+    expect(metaContent('og:url')).toBe('https://instantiate-sandbox.github.io/new-years-eve/');
     expect(metaContent('og:site_name')).toBeTruthy();
     expect(metaContent('description')).toBe(DESCRIPTION);
     expect(TITLE).toBe('Happy New Year from Sydney Harbour');

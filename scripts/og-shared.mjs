@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
 
-export const SITE_ORIGIN = 'https://new-years-eve.instantiate.app';
+export const SITE_ORIGIN = 'https://instantiate-sandbox.github.io/new-years-eve';
 export const TITLE = 'Happy New Year from Sydney Harbour';
 export const DESCRIPTION = 'Countdown to midnight and may all your resolutions come through.';
 export const CAPTION = 'Happy New Year, and may all your resolutions come through';
