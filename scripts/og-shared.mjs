@@ -4,10 +4,10 @@ import { fileURLToPath } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
 
 export const SITE_ORIGIN = 'https://instantiate-sandbox.github.io/new-years-eve';
-export const TITLE = 'Happy New Year from Sydney Harbour';
+export const TITLE = "Happy New Year's Eve from Sydney, Australia!";
 export const DESCRIPTION = 'Countdown to midnight and may all your resolutions come through.';
-export const CAPTION = 'Happy New Year, and may all your resolutions come through';
-export const ALT = 'Fireworks over Sydney Harbour and the Opera House at night, with the words Happy New Year';
+export const CAPTION = "Happy New Year's Eve, and may all your resolutions come through";
+export const ALT = "Fireworks over Sydney Harbour and the Opera House at night, with the words Happy New Year's Eve from Sydney, Australia!";
 export const PALETTE = { navy: '#0b1030', indigo: '#2a2f7a', gold: '#ffb347', pink: '#ff4f8b', text: '#f4f4ff' };
 export const FONT_FILE = fileURLToPath(new URL('./fonts/DejaVuSans-Bold.ttf', import.meta.url));
 const FONT_FAMILY = 'DejaVu Sans';
@@ -86,16 +86,48 @@ const HARBOUR = `
 <line x1="660" y1="460" x2="720" y2="460"/><line x1="780" y1="470" x2="860" y2="470"/><line x1="680" y1="490" x2="740" y2="490"/>
 </g>`;
 
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const FONT_OPTS = { loadSystemFonts: false, fontFiles: [FONT_FILE], defaultFontFamily: FONT_FAMILY };
+
+export function measureTextWidth(text, fontSize) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="4000" height="200"><text x="0" y="100" font-family="${FONT_FAMILY}" font-weight="700" font-size="${fontSize}">${esc(text)}</text></svg>`;
+  return new Resvg(svg, { font: FONT_OPTS }).getBBox()?.width ?? 0;
+}
+
+// Fit text into maxWidth: one line, else a balanced word split (maxLines > 1), else a smaller font.
+export function fitText(text, { maxWidth, fontSize, minFontSize = fontSize, maxLines = 1 }) {
+  const words = text.split(' ');
+  for (let size = fontSize; size >= minFontSize; size -= 1) {
+    if (measureTextWidth(text, size) <= maxWidth) return { lines: [text], fontSize: size };
+    if (maxLines > 1 && size === fontSize) {
+      let best = null;
+      for (let i = 1; i < words.length; i++) {
+        const lines = [words.slice(0, i).join(' '), words.slice(i).join(' ')];
+        const w = lines.map((l) => measureTextWidth(l, size));
+        if (Math.max(...w) <= maxWidth && (!best || Math.max(...w) < best.max)) best = { lines, max: Math.max(...w) };
+      }
+      if (best) return { lines: best.lines, fontSize: size };
+    }
+  }
+  throw new Error(`Text does not fit in ${maxWidth}px: ${text}`);
+}
+
 export function sceneSvg({ width, height, t, caption, captionOpacity = 1, withTitle }) {
   const s = width / 1200;
-  const captionSvg = caption
-    ? `<g opacity="${r2(captionOpacity)}"><rect x="0" y="${r2(500)}" width="1200" height="130" fill="${PALETTE.navy}" opacity="0.72"/>` +
-      `<text x="600" y="${r2(580)}" text-anchor="middle" font-family="${FONT_FAMILY}" font-weight="700" font-size="40" fill="${PALETTE.text}">${caption}</text></g>`
-    : '';
-  const titleSvg = withTitle
-    ? `<text x="600" y="545" text-anchor="middle" font-family="${FONT_FAMILY}" font-weight="700" font-size="48" fill="${PALETTE.text}">${TITLE}</text>` +
-      `<text x="1170" y="605" text-anchor="end" font-family="${FONT_FAMILY}" font-weight="700" font-size="30" fill="${PALETTE.gold}">Instantiate</text>`
-    : '';
+  const MAX_W = 1152; // 1200 design grid minus 24 px margins
+  let captionSvg = '';
+  if (caption) {
+    const c = fitText(caption, { maxWidth: MAX_W, fontSize: 40, minFontSize: 28, maxLines: 1 });
+    captionSvg = `<g opacity="${r2(captionOpacity)}"><rect x="0" y="500" width="1200" height="130" fill="${PALETTE.navy}" opacity="0.72"/>` +
+      `<text x="600" y="580" text-anchor="middle" font-family="${FONT_FAMILY}" font-weight="700" font-size="${c.fontSize}" fill="${PALETTE.text}">${esc(c.lines[0])}</text></g>`;
+  }
+  let titleSvg = '';
+  if (withTitle) {
+    const t = fitText(TITLE, { maxWidth: MAX_W, fontSize: 48, minFontSize: 40, maxLines: 2 });
+    const y0 = t.lines.length > 1 ? 515 : 545;
+    titleSvg = t.lines.map((l, i) => `<text x="600" y="${y0 + i * 56}" text-anchor="middle" font-family="${FONT_FAMILY}" font-weight="700" font-size="${t.fontSize}" fill="${PALETTE.text}">${esc(l)}</text>`).join('') +
+      `<text x="1170" y="610" text-anchor="end" font-family="${FONT_FAMILY}" font-weight="700" font-size="30" fill="${PALETTE.gold}">Instantiate</text>`;
+  }
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 1200 ${r2(1200 * height / width)}">
 <defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${PALETTE.navy}"/><stop offset="1" stop-color="${PALETTE.indigo}"/></linearGradient>

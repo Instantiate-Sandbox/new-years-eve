@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { ALT, CAPTION, DESCRIPTION, SITE_ORIGIN, TITLE, requireTool } from '../../scripts/og-shared.mjs';
+import { ALT, CAPTION, DESCRIPTION, SITE_ORIGIN, TITLE, fitText, measureTextWidth, requireTool } from '../../scripts/og-shared.mjs';
 import { renderOgImage } from '../../scripts/make-og-image.mjs';
 import { VIDEO, captionOpacity } from '../../scripts/make-og-video.mjs';
 
@@ -19,13 +19,13 @@ function metaContent(prop: string): string | null {
 
 describe('og tags', () => {
   it('has core OG tags (AC1)', () => {
-    expect(metaContent('og:title')).toBe('Happy New Year from Sydney Harbour');
+    expect(metaContent('og:title')).toBe("Happy New Year's Eve from Sydney, Australia!");
     expect(metaContent('og:description')).toBe('Countdown to midnight and may all your resolutions come through.');
     expect(metaContent('og:type')).toBe('website');
     expect(metaContent('og:url')).toBe('https://instantiate-sandbox.github.io/new-years-eve/');
     expect(metaContent('og:site_name')).toBeTruthy();
     expect(metaContent('description')).toBe(DESCRIPTION);
-    expect(TITLE).toBe('Happy New Year from Sydney Harbour');
+    expect(TITLE).toBe("Happy New Year's Eve from Sydney, Australia!");
   });
   it('has image tags (AC2)', () => {
     expect(metaContent('og:image')).toBe(`${SITE_ORIGIN}/og-image.png`);
@@ -33,7 +33,7 @@ describe('og tags', () => {
     expect(metaContent('og:image:width')).toBe('1200');
     expect(metaContent('og:image:height')).toBe('630');
     expect(metaContent('og:image:alt')).toBe(ALT);
-    expect(ALT).toBe('Fireworks over Sydney Harbour and the Opera House at night, with the words Happy New Year');
+    expect(ALT).toBe("Fireworks over Sydney Harbour and the Opera House at night, with the words Happy New Year's Eve from Sydney, Australia!");
   });
   it('has video tags (AC3)', () => {
     expect(metaContent('og:video')).toBe(`${SITE_ORIGIN}/og-video.mp4`);
@@ -66,7 +66,7 @@ describe('og image', () => {
     expect(a.equals(readFileSync(resolve(root, 'public/og-image.png')))).toBe(true);
   });
   it('uses the exact caption (AC9)', () => {
-    expect(CAPTION).toBe('Happy New Year, and may all your resolutions come through');
+    expect(CAPTION).toBe("Happy New Year's Eve, and may all your resolutions come through");
   });
   it('requireTool names the missing tool (AC8)', async () => {
     await expect(requireTool('ffmpeg-static', async () => { throw new Error('nope'); })).rejects.toThrow(/Missing required tool: ffmpeg-static/);
@@ -124,5 +124,33 @@ describe('build output (AC7)', () => {
       expect(existsSync(resolve(root, 'public', rel))).toBe(true);
       if (existsSync(resolve(root, 'dist'))) expect(existsSync(resolve(root, 'dist', rel))).toBe(true);
     }
+  });
+});
+
+describe('text layout (AC7)', () => {
+  it('title and caption fit inside the frame', () => {
+    const t = fitText(TITLE, { maxWidth: 1152, fontSize: 48, minFontSize: 40, maxLines: 2 });
+    const c = fitText(CAPTION, { maxWidth: 1152, fontSize: 40, minFontSize: 28, maxLines: 1 });
+    expect(t.lines.length).toBeLessThanOrEqual(2);
+    expect(c.lines.length).toBe(1);
+    for (const [r, l] of [[t, t.lines], [c, c.lines]] as const) {
+      for (const line of l) expect(measureTextWidth(line, r.fontSize)).toBeLessThanOrEqual(1152);
+    }
+  });
+});
+
+describe('no stale wording (AC8)', () => {
+  it('old phrase is gone from html, scripts and src', () => {
+    const files = [resolve(root, 'index.html')];
+    for (const f of readdirSync(resolve(root, 'scripts'))) if (f.endsWith('.mjs')) files.push(resolve(root, 'scripts', f));
+    const walk = (d: string) => {
+      for (const e of readdirSync(d, { withFileTypes: true })) {
+        const p = resolve(d, e.name);
+        if (e.isDirectory()) walk(p);
+        else if (/\.tsx?$/.test(e.name) && e.name !== 'og.test.ts') files.push(p);
+      }
+    };
+    walk(resolve(root, 'src'));
+    for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toContain('Happy New Year from Sydney Harbour');
   });
 });
