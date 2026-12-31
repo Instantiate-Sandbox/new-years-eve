@@ -9,6 +9,7 @@ import { ShowView } from './views/ShowView';
 import { CountdownView } from './views/CountdownView';
 import { HappyView } from './views/HappyView';
 import { GreetingView } from './views/GreetingView';
+import { TestMode } from './testmode/TestMode';
 import { AudioProvider } from './audio/AudioProvider';
 import { SoundButton } from './components/SoundButton';
 import { MiniPlayer } from './components/MiniPlayer';
@@ -22,6 +23,7 @@ export function AppView() {
   return (
     <>
       <PhaseView phase={phase} />
+      <TestMode />
       <SoundButton />
       <MiniPlayer />
     </>

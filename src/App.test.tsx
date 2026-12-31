@@ -49,7 +49,7 @@ describe('App routing', () => {
     const { container } = render(<App />);
     expect(screen.getByText('Have a wonderful and safe 2027!')).toBeInTheDocument();
     expect(container.querySelector('.ticker')).toBeNull();
-    expect(screen.queryAllByRole('button')).toHaveLength(0);
+    expect(container.querySelector('[aria-expanded]')).toBeNull();
   });
 
   it('family show returns to the page at 21:03', () => {

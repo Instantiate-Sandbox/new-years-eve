@@ -27,3 +27,4 @@ Phase: implement. Next: Task 1 in plan.md.
 - Tasks 6–7 done (show view, phase views, routing). Ruling: App = ClockProvider + exported AppView; routing tests use fake system time.
 - Task 8 done. Music hosts (incompetech, FMA, archive.org) unreachable from this worker, so `tracks: []`; tests use fixtures. Sound button/player stay hidden until tracks exist.
 - Needs human: add CC0/CC-BY tracks to `public/audio/`, `src/content/tracks.ts` and `CREDITS.md` (see README / CREDITS.md).
+- Tasks 9–10 done. Ruling: midnight show is exactly 10 min, so the spec's "00:10" preset (end boundary, exclusive) lands on the Happy New Year screen; test uses 00:05 for the midnight view. Change MIDNIGHT_SHOW_MS if a longer show is wanted.
