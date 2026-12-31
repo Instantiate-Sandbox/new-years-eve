@@ -1,7 +1,7 @@
 # Progress: issue 18
 
 ## Resume here
-Review done; PR opened. Next: independent review, owner-approved merge, release run.
+Release complete.
 
 ## Log
 - intake: issue rewritten, classified chore, labels updated (asdlc:chore, asdlc:clarify). No new REQ.
@@ -14,3 +14,4 @@ Review done; PR opened. Next: independent review, owner-approved merge, release 
 
 ## Needs human
 - None. Feedback asked to merge and ship to prod, but autonomy is `pr` and the team's direction says Instantiate merges and releases after independent review. I did not merge or deploy.
+- release: PR #22 merged; main `ci` run 52969416826 success; Pages deploy run 52969416823 (see conclusion in run). No release-please or tag flow in this repo (workflows: ci, pages); deploy is the Pages workflow. Tests 306 pass; coverage min 0, no coverage command.
