@@ -160,6 +160,31 @@ describe('countdown mobile layout (issue 19)', () => {
 
 describe('replay styles (issue 23)', () => {
   it('declares the resting background opacity', () => {
-    expect(css).toContain('--replay-bg-opacity: 0.9');
+    expect(css).toContain('--replay-bg-opacity: 0.35');
+  });
+});
+
+describe('replay visibility (issue 26)', () => {
+  it('lightens the resting dim but keeps the live dim at 1', () => {
+    expect(css).toMatch(/--replay-bg-opacity:\s*0\.35\s*;/);
+    expect(rule('.fireworks-dim.is-bg')).toMatch(/opacity:\s*var\(--replay-bg-opacity\)/);
+    expect(rule('.fireworks-dim.is-active')).toMatch(/opacity:\s*1/);
+  });
+  it('lifts the carousel above the dim and below the canvas only when done', () => {
+    const r = rule(".stage[data-replay='done'] .carousel");
+    const z = Number(r.match(/z-index:\s*(\d+)/)![1]);
+    const dimZ = Number(rule('.fireworks-dim').match(/z-index:\s*(\d+)/)![1]);
+    const canvasZ = Number(rule('.fireworks-canvas, .show-fallback').match(/z-index:\s*(\d+)/)![1]);
+    expect(z).toBeGreaterThan(dimZ);
+    expect(z).toBeLessThan(canvasZ);
+    expect(css).not.toMatch(/data-replay=['"](playing|message|settling|idle)['"]\]\s*\.carousel/);
+  });
+  it('adds no motion to the lift (reduced-motion safe)', () => {
+    expect(rule(".stage[data-replay='done'] .carousel")).not.toMatch(/transition|animation/);
+  });
+  it('card text contrast stays AA in the light theme too', () => {
+    const block = brand.slice(brand.indexOf(":root[data-theme='light']"));
+    const pick = (n: string) => block.match(new RegExp(`${n}:\\s*(#[0-9a-fA-F]{6})`))![1];
+    expect(ratio(pick('--ink'), pick('--surface-raised'))).toBeGreaterThanOrEqual(4.5);
   });
 });
