@@ -31,3 +31,8 @@ Verify done. Next phase: review.
 feedback.md applied: tags now use the Pages base `https://instantiate-sandbox.github.io/new-years-eve/` (index.html, SITE_ORIGIN, test, README). Feedback wins over the spec's custom-domain URL. Lint, test, build green. Domain-root "Needs human" item resolved. Still open: visual check of PNG/MP4.
 ## Resume here
 Review: PR next.
+
+## Release prep
+Per feedback.md: rebased work onto current main as new branch `asdlc/issue-9-share-preview` (CREDITS.md conflict resolved: font + audio sections kept). Lint, test, build green on new base. Old branch asdlc/issue-9 and PR #11 replaced. Still open: visual check of PNG/MP4.
+## Resume here
+Release prep done: new PR open; merge is for a human (agents never push to main).
