@@ -10,10 +10,7 @@ import { FinalView } from './views/FinalView';
 import { HappyView } from './views/HappyView';
 import { GreetingView } from './views/GreetingView';
 import { TestMode } from './testmode/TestMode';
-import { AudioProvider } from './audio/AudioProvider';
-import { SoundButton } from './components/SoundButton';
 import { Footer } from './components/Footer';
-import { MiniPlayer } from './components/MiniPlayer';
 
 export function AppView() {
   const reduced = useReducedMotion();
@@ -25,8 +22,6 @@ export function AppView() {
     <>
       <Stage phase={phase}>{overlayFor(phase)}</Stage>
       <TestMode />
-      <SoundButton />
-      <MiniPlayer />
       <Footer />
     </>
   );
@@ -53,9 +48,7 @@ function overlayFor(phase: Phase): ReactNode {
 export default function App() {
   return (
     <ClockProvider>
-      <AudioProvider>
-        <AppView />
-      </AudioProvider>
+      <AppView />
     </ClockProvider>
   );
 }

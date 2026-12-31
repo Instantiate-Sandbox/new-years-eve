@@ -11,3 +11,10 @@ Next phase: plan.
 Phase plan: done. plan.md written (4 tasks: audio fix/remove, dim overlay, banner, a11y/docs).
 ## Resume here
 Next phase: implement (strategy inline). Start with Task 1 (audio diagnosis).
+
+## Audio diagnosis
+No small, test-reproducible cause found in `AudioProvider` (context created/resumed in the tap, `canSound` gating, mute/gain look correct). Real audio can't be heard in this worker, so no failing repro test is possible. Per the spec rule: removal.
+
+Task 1 done: audio/sound/MiniPlayer/Credits/tracks removed, CSS, tests, README, CREDITS.md updated; lint, 233 tests, build pass.
+## Resume here
+Next: Task 2 (dim overlay), then Task 3 (banner), Task 4 (a11y/docs).

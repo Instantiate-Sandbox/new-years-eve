@@ -50,7 +50,7 @@ export function buildScript(show: 'family' | 'midnight', lengthMs: number, seed 
 }
 
 const cache = new Map<string, Launch[]>();
-/** Memoised script shared by the picture and the sound so both read the same launches. */
+/** Memoised script shared by the picture so all consumers read the same launches. */
 export function getScript(show: 'family' | 'midnight', lengthMs: number): Launch[] {
   const k = `${show}:${lengthMs}`;
   let s = cache.get(k);
