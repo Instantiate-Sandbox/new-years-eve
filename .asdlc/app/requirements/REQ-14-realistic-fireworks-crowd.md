@@ -1,5 +1,5 @@
 ---
-status: draft
+status: ready
 issue: 14
 ---
 # REQ-14: Realistic fireworks and crowd silhouettes

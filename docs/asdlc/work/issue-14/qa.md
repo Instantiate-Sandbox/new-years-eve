@@ -26,3 +26,14 @@ Q1.6 [nice-to-know] Keep the current script/timeline of launches (same times and
 
 Q1.7 [nice-to-know] Add sound or any new dependency?
   Proposed default: No sound (it was removed in #12) and no new dependencies; stay with the existing canvas 2D engine.
+
+## Answers
+Q1.1: Above the dim layer (z between dim and fireworks), so silhouettes stay a crisp dark layer against the lit sky. (proposed default accepted)
+Q1.2: Just above the plug bar (bottom: footer + plug height), full width, roughly 10-14% of viewport height. (proposed default accepted)
+Q1.3: Generic single-colour (near-black navy) SVG silhouettes with varied heights, a few raised arms/phones; no theming. (proposed default accepted)
+Q1.4: Static, no animation (keeps reduced-motion simple and cheap on mobile). (proposed default accepted)
+Q1.5: Rise about 1.2-1.8 s with deceleration, burst fade/fall about 3-4.5 s, roughly 40% slower than now; reduced-motion keeps the existing gentle mode, slower still. (proposed default accepted)
+Q1.6: Yes: keep script.ts timings and burst kinds; add a rising shell per launch ending at the burst point (burst point in top half), and stagger overlapping launches. (proposed default accepted)
+Q1.7: No sound (it was removed in #12) and no new dependencies; stay with the existing canvas 2D engine. (proposed default accepted)
+
+READY
