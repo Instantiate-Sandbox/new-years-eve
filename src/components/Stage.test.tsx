@@ -59,3 +59,26 @@ describe('Fireworks windows (AC8)', () => {
     expect(canvas(container)).toBeNull();
   });
 });
+
+describe('Crowd silhouettes (issue 14)', () => {
+  const crowd = (c: HTMLElement) => c.querySelector('.crowd');
+  it.each([
+    ['family', new Date(2026, 11, 31, 21, 0, 30)],
+    ['midnight', new Date(2027, 0, 1, 0, 0, 30)],
+  ])('renders the crowd for %s', (_n, d) => {
+    at(d);
+    const { container } = render(<App />);
+    expect(container.querySelectorAll('.crowd')).toHaveLength(1);
+  });
+  it.each(phases.filter(([n]) => n !== 'family' && n !== 'midnight').map(([n, d]) => [n, d] as [string, Date]).concat([['21:05:00', new Date(2026, 11, 31, 21, 5)]]))('no crowd in %s', (_n, d) => {
+    at(d);
+    const { container } = render(<App />);
+    expect(crowd(container)).toBeNull();
+  });
+  it('still renders when canvas is unavailable', () => {
+    HTMLCanvasElement.prototype.getContext = vi.fn(() => null) as never;
+    at(new Date(2026, 11, 31, 21, 0, 30));
+    const { container } = render(<App />);
+    expect(crowd(container)).not.toBeNull();
+  });
+});

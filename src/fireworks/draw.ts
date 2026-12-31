@@ -26,7 +26,7 @@ export function draw(ctx: CanvasRenderingContext2D, particles: Particle[], reduc
     const tailY = Math.min(h, sh.py * h + (sh.py - sh.y) * h * 3);
     const g = ctx.createLinearGradient(x, y, x, tailY);
     g?.addColorStop(0, sh.color);
-    g?.addColorStop(1, 'rgba(255,200,120,0)');
+    g?.addColorStop(1, '#ffc87800');
     ctx.globalAlpha = 0.9;
     ctx.strokeStyle = g ?? sh.color;
     ctx.lineWidth = 2 * dpr;
