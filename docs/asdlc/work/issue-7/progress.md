@@ -68,3 +68,6 @@ Repro tests were run against the unchanged `Fireworks.tsx` before any fix:
 - ci on main: https://github.com/Instantiate-Sandbox/new-years-eve/actions/runs/52956009294 (success)
 - Deploy to GitHub Pages: https://github.com/Instantiate-Sandbox/new-years-eve/actions/runs/52956009220 (success)
 - Coverage: no coverage artifact (coverage.min 0, command null).
+
+## Learn
+- Memory written: audio-and-fireworks.md, testing-limits.md. REQ-7 marked built.
