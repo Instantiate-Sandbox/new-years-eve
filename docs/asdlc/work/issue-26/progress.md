@@ -44,3 +44,8 @@ Next phase: review.
 
 ## Review
 - PR #27 opened; diff self-reviewed (CSS-only, tests cover hook and controls). Visual check still optional Needs human.
+
+## Release
+- PR #27 merged 2026-12-31. No release-please/tags in this repo; release = GitHub Pages deploy on main.
+- ci run: https://github.com/Instantiate-Sandbox/new-years-eve/actions/runs/52976290906 (success). Deploy run: .../runs/52976290925 (success). Tests 378 passing; coverage min 0.
+- Optional Needs human: real-browser visual check of replay stacking.
