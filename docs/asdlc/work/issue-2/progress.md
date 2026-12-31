@@ -16,3 +16,10 @@ Note: no .asdlc/app/APP.md or .asdlc/repo.yaml exists yet in this repo.
 
 ## Resume here
 Phase: implement. Next: Task 1 in plan.md.
+
+## Implement ledger
+- Task 1 done (scaffold). Ruling: pnpm-lock committed; packageManager pnpm@12.30.1.
+- Ruling: push rejected for `.github/workflows/pages.yml` (GitHub App lacks `workflows` permission). Workflow kept at `deploy/pages.yml`; a person must move it to `.github/workflows/pages.yml`.
+
+## Needs human
+- Move `deploy/pages.yml` to `.github/workflows/pages.yml` (the bot token can't push workflow files), then set Pages source to "GitHub Actions".

@@ -1,0 +1,10 @@
+:root {
+  --navy: #0b1030;
+  --indigo: #2a2f7a;
+  --gold: #ffb347;
+  --pink: #ff4f8b;
+  --text: #f4f4ff;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--navy); color: var(--text); }
