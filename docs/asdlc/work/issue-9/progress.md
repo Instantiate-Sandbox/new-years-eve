@@ -21,3 +21,8 @@ I viewed the PNG: fireworks are fairly faint but legible; the MP4 was not viewed
 - Open og-image.png and og-video.mp4 and judge visual quality (video not viewable here).
 ## Resume here
 Implement done. Next phase: verify.
+
+## Verify phase
+lint, test (164 pass) and build all green. verify.md written. Needs human items from the implement phase still stand: confirm the domain serves the site root, and check the PNG and MP4 visually.
+## Resume here
+Verify done. Next phase: review.
