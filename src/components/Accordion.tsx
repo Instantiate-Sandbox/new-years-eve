@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { screens } from '../content/screens';
 import { Art } from './art';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 
 export function Accordion() {
   const [open, setOpen] = useState(0);
+  const reduced = useReducedMotion();
   return (
-    <section className="accordion" aria-label="New Year's Eve screens">
+    <section className={`accordion${reduced ? '' : ' panel-anim'}`} aria-label="New Year's Eve screens">
       {screens.map((s, i) => {
         const isOpen = open === i;
         return (

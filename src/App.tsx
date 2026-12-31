@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { useReducedMotion } from './hooks/useReducedMotion';
 import { ClockProvider, useNow } from './clock/ClockProvider';
 import { getPhase, type Phase } from './timeline';
 import { Ticker } from './components/Ticker';
@@ -12,6 +14,10 @@ import { SoundButton } from './components/SoundButton';
 import { MiniPlayer } from './components/MiniPlayer';
 
 export function AppView() {
+  const reduced = useReducedMotion();
+  useEffect(() => {
+    document.documentElement.dataset.reducedMotion = String(reduced);
+  }, [reduced]);
   const phase = getPhase(useNow());
   return (
     <>
