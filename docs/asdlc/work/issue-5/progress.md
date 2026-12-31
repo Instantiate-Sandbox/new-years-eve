@@ -7,3 +7,6 @@ Clarify done (qa.md READY, REQ-5 ready). Next phase: spec.
 
 ## Resume here
 Spec done (spec.md written; restored qa.md Resolutions section that was deleted in the working tree). Next phase: plan.
+
+## Resume here
+Plan done (plan.md, 10 tasks; restored qa.md again from git). Next phase: implement (inline). Start at Task 1.
