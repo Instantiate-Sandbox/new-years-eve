@@ -9,3 +9,8 @@ Intake done (issue rewritten, labels set to asdlc:feature + asdlc:clarify, REQ-7
 
 ## Clarify
 - Round 1 written to qa.md (5 questions). Awaiting answers from shaundomingo.
+
+## Clarify (round 1 answered)
+- All answers merged in qa.md. New scope: family show 21:00-21:05, big countdown from 23:30, music-not-playing bug. Marked READY; REQ-7 status set to ready.
+## Resume here
+Clarify complete. Next phase: spec.

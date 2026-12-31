@@ -20,3 +20,17 @@ Q1.4 [nice-to-know] At 4x and 8x, should sound be skipped or sped up?
 
 Q1.5 [nice-to-know] Browser checks are not possible in this worker. Is jsdom tests at phone, tablet and desktop widths acceptable, with a manual browser check left to you?
   Proposed default: Yes. I will list the manual checks under "Needs human" in the PR.
+
+## Answers
+Q1.1: Yes. Build all six in the stated order, in one PR. (proposed default accepted)
+Q1.2: Yes. Both shows follow the device clock and time zone. Show dates stay as they are today. But the 9pm show is meant to be 9pm-9:05pm. Ensure there is a big countdown clock on the site from 11:30pm. I'll post on Social Media from 11:30pm.
+Q1.3: Self-host (bundled with the app, OFL licence). No third-party request and it works offline. (proposed default accepted)
+Q1.4: Skip sound above 2x. Music and bangs never play out of step with the picture. Also the music didn't seem to be working / played.
+Q1.5: Yes. I will list the manual checks under "Needs human" in the PR. (proposed default accepted)
+
+## Decisions from answers (for spec)
+- Family show runs 21:00:00-21:05:00 (not 21:03 as in the issue). Midnight show stays 00:00:00-00:10:00.
+- Big countdown clock must be visible on the site from 23:30 local time (shaundomingo posts on social media from then).
+- Sound is skipped above 2x. Music reportedly did not play: root-cause it in spec/implement (autoplay policy, asset path, audio wiring) alongside the fireworks investigation.
+
+READY

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: ready
 issue: 7
 ---
 # REQ-7: Brand, hero countdown, working fireworks and sound, local-time timeline, test clock
