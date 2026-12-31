@@ -1,7 +1,7 @@
 # Progress: issue 18
 
 ## Resume here
-Review done; PR opened. Next: human merge.
+Review done; PR opened. Next: independent review, owner-approved merge, release run.
 
 ## Log
 - intake: issue rewritten, classified chore, labels updated (asdlc:chore, asdlc:clarify). No new REQ.
@@ -13,4 +13,4 @@ Review done; PR opened. Next: human merge.
 - review (feedback): team approved PR #22 and asked to merge and ship to prod. Autonomy for this run is `pr`, so I did not merge or deploy.
 
 ## Needs human
-- Merge PR #22 (approved) and run the release phase (asdlc:release) to ship to prod; this run's autonomy (`pr`) stops at opening the PR. Raise autonomy or start a release run to have an agent do it.
+- None. Feedback asked to merge and ship to prod, but autonomy is `pr` and the team's direction says Instantiate merges and releases after independent review. I did not merge or deploy.
