@@ -14,3 +14,10 @@ Next phase: clarify. Open question: desired replay overlay opacity, and whether 
 
 ## Resume here
 Next phase: spec.
+
+## Spec
+- spec.md written from qa.md answers (all defaults accepted). Next phase: plan.
+- Needs human (optional, non-blocking): real-browser visual check of replay stacking, no browser here.
+
+## Resume here
+Next phase: plan.

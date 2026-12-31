@@ -26,5 +26,3 @@ Q1.2: Lift the whole carousel (card and controls) above the dim layer during rep
 Q1.3: Yes. Put them above the dim layer, but below the fireworks canvas so shells still draw over them. (proposed default accepted)
 Q1.4: Yes, unchanged. (proposed default accepted)
 Q1.5: Yes. Only the replay-specific rules change. (proposed default accepted)
-
-READY
