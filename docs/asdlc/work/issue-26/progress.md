@@ -41,3 +41,6 @@ Next phase: verify.
 
 ## Resume here
 Next phase: review.
+
+## Review
+- PR #27 opened; diff self-reviewed (CSS-only, tests cover hook and controls). Visual check still optional Needs human.
