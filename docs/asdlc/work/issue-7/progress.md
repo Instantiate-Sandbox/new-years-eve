@@ -24,7 +24,7 @@ Spec done. Next phase: plan.
 - plan.md written: 7 tasks (timeline, test clock, fireworks root cause, sound, hero countdown, brand, verify).
 
 ## Resume here
-Implement done (all 7 tasks). Next phase: verify, then review/PR.
+Verify done (see verify.md). Next phase: review, open the PR.
 
 ## Implement
 - Task 1 (timeline, zones) and Task 2 (running test clock, panel) done and pushed. Hero/final views (Task 5 views) added early; brand/tests follow.
