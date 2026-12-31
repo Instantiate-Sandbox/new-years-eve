@@ -6,3 +6,7 @@ Open question for clarify: should the "stick around for the fireworks" text show
 
 ## Spec phase · 2026-12-31
 spec.md written. Resume here: plan phase.
+
+## Plan phase · 2026-12-31
+plan.md written (3 tasks). Resume here: implement phase, Task 1.
+Note: the fixed `.ticker` is at the top (z 5), so the plan adds a `--ticker-h` offset so the card clears it.
