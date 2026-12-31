@@ -35,3 +35,9 @@ Next phase: implement.
 
 ## Resume here
 Next phase: verify.
+
+## Verify
+- lint, test (378), build all pass; verify.md written. Visual browser check remains optional Needs human.
+
+## Resume here
+Next phase: review.
