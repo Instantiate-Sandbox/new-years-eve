@@ -1,5 +1,5 @@
 ---
-status: draft
+status: ready
 issue: 10
 ---
 # REQ-10: Fireworks focus, Happy 2027 banner, audio fix or removal
