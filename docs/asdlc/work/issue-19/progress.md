@@ -16,3 +16,6 @@ Tasks 1-3 done; all checks pass; verify.md written. Real-device check listed und
 
 ## Verify phase · 2026-12-31
 Re-ran install, lint, test (317 passed), build: all ok. verify.md current. Resume here: review phase (open PR).
+
+## Review phase · 2026-12-31
+Self-reviewed the diff (small: CSS, one `<p>`, tests) against spec ACs; no issues found. PR opened. Needs human: real-phone layout check (see verify.md).
