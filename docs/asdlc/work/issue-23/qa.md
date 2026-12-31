@@ -34,5 +34,3 @@ Q1.4: Show the Happy New Year message, fade the fireworks canvas out, then retur
 Q1.5: Skip the replay and show the message directly, with a static background at ~90% opacity. (proposed default accepted)
 Q1.6: Yes, a test-mode flag forces the replay so it can be tested deterministically. (proposed default accepted)
 Q1.7: Yes, any click, tap or key press skips to the message. (proposed default accepted)
-
-READY
