@@ -22,14 +22,14 @@ export function buildScript(show: 'family' | 'midnight', lengthMs: number, seed 
   const out: Launch[] = [];
   const subdued = intensity === 'subdued';
   // subdued: sparse, low, small bursts; full: dense with escalating density and a finale.
-  const gap = subdued ? 4000 : 1800;
+  const gap = subdued ? 2200 : 1800;
   const finaleStart = subdued ? lengthMs : lengthMs * 0.92;
   const end = lengthMs - 1;
   const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
   const kinds = subdued ? SOFT_KINDS : KINDS;
-  const size = () => (subdued ? 0.6 + rnd() * 0.2 : 0.95 + rnd() * 0.5);
+  const size = () => (subdued ? 0.8 + rnd() * 0.25 : 0.95 + rnd() * 0.5);
   for (let t = 1000; t < finaleStart; t += gap * (0.6 + rnd() * 0.8)) {
-    const n = subdued ? 1 : 1 + Math.floor((t / lengthMs) * 3);
+    const n = subdued ? 1 + Math.floor((t / lengthMs) * 2) : 1 + Math.floor((t / lengthMs) * 3);
     for (let i = 0; i < n; i++) {
       out.push({
         t: Math.min(end, Math.floor(t + i * 150)),
@@ -47,4 +47,13 @@ export function buildScript(show: 'family' | 'midnight', lengthMs: number, seed 
     }
   }
   return out.sort((a, b) => a.t - b.t);
+}
+
+const cache = new Map<string, Launch[]>();
+/** Memoised script shared by the picture and the sound so both read the same launches. */
+export function getScript(show: 'family' | 'midnight', lengthMs: number): Launch[] {
+  const k = `${show}:${lengthMs}`;
+  let s = cache.get(k);
+  if (!s) { s = buildScript(show, lengthMs); cache.set(k, s); }
+  return s;
 }
