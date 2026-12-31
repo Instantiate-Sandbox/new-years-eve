@@ -26,3 +26,8 @@ Implement done. Next phase: verify.
 lint, test (164 pass) and build all green. verify.md written. Needs human items from the implement phase still stand: confirm the domain serves the site root, and check the PNG and MP4 visually.
 ## Resume here
 Verify done. Next phase: review.
+
+## Review phase
+feedback.md applied: tags now use the Pages base `https://instantiate-sandbox.github.io/new-years-eve/` (index.html, SITE_ORIGIN, test, README). Feedback wins over the spec's custom-domain URL. Lint, test, build green. Domain-root "Needs human" item resolved. Still open: visual check of PNG/MP4.
+## Resume here
+Review: PR next.
