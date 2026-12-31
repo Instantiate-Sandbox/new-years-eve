@@ -6,6 +6,7 @@ import { Ticker } from './components/Ticker';
 import { Plug } from './components/Plug';
 import { Stage } from './components/Stage';
 import { CountdownView } from './views/CountdownView';
+import { FinalView } from './views/FinalView';
 import { HappyView } from './views/HappyView';
 import { GreetingView } from './views/GreetingView';
 import { TestMode } from './testmode/TestMode';
@@ -32,6 +33,7 @@ export function AppView() {
 function overlayFor(phase: Phase): ReactNode {
   switch (phase) {
     case 'countdown': return <CountdownView />;
+    case 'final': return <FinalView />;
     case 'happy': return <HappyView />;
     case 'greeting': return <GreetingView />;
     case 'family':

@@ -6,7 +6,8 @@ import { axe } from 'jest-axe';
 const times: [string, Date][] = [
   ['day', new Date(2026, 11, 31, 15)],
   ['family', new Date(2026, 11, 31, 21, 1)],
-  ['countdown', new Date(2026, 11, 31, 23, 59, 30)],
+  ['countdown', new Date(2026, 11, 31, 23, 45)],
+  ['final', new Date(2026, 11, 31, 23, 59, 30)],
   ['midnight', new Date(2027, 0, 1, 0, 1)],
   ['happy', new Date(2027, 0, 1, 3)],
   ['greeting', new Date(2027, 0, 5)],
@@ -40,7 +41,7 @@ describe.each(times)('a11y scan: %s', (_n, d) => {
   });
 });
 
-describe('countdown', () => {
+describe('final minute', () => {
   it('big number is not a live region', () => {
     vi.setSystemTime(new Date(2026, 11, 31, 23, 59, 30));
     render(<App />);

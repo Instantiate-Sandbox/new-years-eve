@@ -39,7 +39,7 @@ describe('test mode', () => {
     enter();
     const { container } = render(<App />);
     fireEvent.click(screen.getByRole('button', { name: '23:59:55' }));
-    expect(view(container)).toBe('countdown');
+    expect(view(container)).toBe('final');
     expect(screen.getByTestId('countdown-number')).toHaveTextContent('5');
     slide(new Date(2027, 0, 1, 0, 5));
     expect(view(container)).toBe('midnight');
@@ -47,12 +47,48 @@ describe('test mode', () => {
     expect(view(container)).toBe('page');
     expect(screen.getByRole('region', { name: 'Australian stories' })).toBeInTheDocument();
   });
-  it('time is frozen in test mode', () => {
+  it('time is paused until Play, then runs at the chosen speed', () => {
     enter();
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: '23:59:55' }));
+    fireEvent.click(screen.getByRole('button', { name: '23:59:50' }));
     act(() => { vi.advanceTimersByTime(3000); });
-    expect(screen.getByTestId('countdown-number')).toHaveTextContent('5');
+    expect(screen.getByTestId('countdown-number')).toHaveTextContent('10');
+    fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+    act(() => { vi.advanceTimersByTime(2000); });
+    expect(screen.getByTestId('countdown-number')).toHaveTextContent('8');
+    fireEvent.click(screen.getByRole('button', { name: '4x' }));
+    act(() => { vi.advanceTimersByTime(1000); });
+    expect(screen.getByTestId('countdown-number')).toHaveTextContent('4');
+  });
+  it('shows simulated local time, speed and phase; speeds are a pressed-state group (AC 5.5)', () => {
+    enter();
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: '20:59:50' }));
+    expect(screen.getByTestId('sim-time')).toHaveTextContent(new Date(2026, 11, 31, 20, 59, 50).toLocaleString());
+    expect(screen.getByTestId('sim-phase')).toHaveTextContent('Day');
+    for (const s of ['1x', '2x', '3x', '4x', '8x']) expect(screen.getByRole('button', { name: s })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '1x' })).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(screen.getByRole('button', { name: '8x' }));
+    expect(screen.getByRole('button', { name: '8x' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: '1x' })).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+    act(() => { vi.advanceTimersByTime(2000); });
+    expect(screen.getByTestId('sim-phase')).toHaveTextContent('Family show');
+    expect(screen.getByTestId('sim-status')).toHaveTextContent('8x, playing');
+  });
+  it('has presets 20:59:50, 23:29:50, 23:59:50 and 00:09:50, and a collapse toggle', () => {
+    enter();
+    render(<App />);
+    for (const p of ['20:59:50', '23:29:50', '23:59:50', '00:09:50']) expect(screen.getByRole('button', { name: p })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Hide controls' }));
+    expect(screen.queryByRole('button', { name: '23:59:50' })).toBeNull();
+    expect(screen.getByTestId('sim-time')).toBeInTheDocument();
+  });
+  it('starts at the real time clamped into the test window', () => {
+    vi.setSystemTime(new Date(2026, 11, 20, 9));
+    enter();
+    render(<App />);
+    expect(screen.getByTestId('sim-time')).toHaveTextContent(new Date(2026, 11, 31, 12).toLocaleString());
   });
   it('exit returns to the real clock', () => {
     enter();
