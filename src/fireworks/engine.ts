@@ -117,6 +117,8 @@ export function createEngine(script: Launch[], opts: { cap?: number; gentle?: bo
     resync,
     particles: (): Particle[] => ps,
     shells,
+    /** True when no particle is alive and no shell is rising. */
+    isEmpty: () => ps.length === 0 && shells().length === 0,
     time: () => sim,
   };
 }

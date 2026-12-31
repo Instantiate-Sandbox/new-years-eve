@@ -111,3 +111,5 @@ html[data-reduced-motion="true"] .fireworks-dim { transition: none; }
   .carousel-panel, .carousel-panel.slide:not(.is-active) { transform: none; transition: opacity .6s ease, visibility 0s linear .6s; }
 }
 .carousel.is-reduced .carousel-panel, .carousel.is-reduced .carousel-panel.slide:not(.is-active) { transform: none; }
+.fireworks-canvas.fading, .show-fallback.fading { opacity: 0; transition: opacity 1s; }
+html[data-reduced-motion="true"] .fireworks-canvas.fading { transition: none; }
