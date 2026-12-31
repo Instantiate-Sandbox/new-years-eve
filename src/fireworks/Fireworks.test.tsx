@@ -43,6 +43,12 @@ describe('Fireworks overlay', () => {
     frame();
     expect(drawSpy.mock.calls[0][2]).toBe(true);
   });
+  it('passes the engine shells to draw', () => {
+    render(tree('midnight'));
+    act(() => { vi.advanceTimersByTime(20000); });
+    frame();
+    expect(Array.isArray(drawSpy.mock.calls[0][4])).toBe(true);
+  });
   it('cancels the animation frame on unmount', () => {
     const { unmount } = render(tree('midnight'));
     unmount();
