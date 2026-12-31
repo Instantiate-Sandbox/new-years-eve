@@ -1,0 +1,11 @@
+# Placeholder: the repo has no code or commands yet (see .asdlc/repo.yaml). The first implementation PR
+# must replace this with lint, typecheck and test with coverage, and upload coverage.json as asdlc-coverage.
+name: ci
+on: { pull_request: {}, push: { branches: [main] } }
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "No commands configured yet in .asdlc/repo.yaml"
