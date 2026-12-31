@@ -41,3 +41,8 @@ Release prep done: new PR open; merge is for a human (agents never push to main)
 lint, test (269 pass), build green on current head. verify.md updated. Visual check of PNG/MP4 still needs a human.
 ## Resume here
 Verify done. Next phase: review.
+
+## Review phase (re-run)
+PR #15 open against main, mergeable, CI green, branch pushed and clean. Merge is for a human. Still open: visual check of PNG/MP4.
+## Resume here
+Review done; awaiting human merge.
