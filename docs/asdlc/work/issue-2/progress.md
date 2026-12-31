@@ -24,3 +24,4 @@ Phase: implement. Next: Task 1 in plan.md.
 ## Needs human
 - Move `deploy/pages.yml` to `.github/workflows/pages.yml` (the bot token can't push workflow files), then set Pages source to "GitHub Actions".
 - Tasks 2–5 done. Ruling: `createEngine(script)` takes the launch script as an argument (plan's no-arg signature couldn't know the script).
+- Tasks 6–7 done (show view, phase views, routing). Ruling: App = ClockProvider + exported AppView; routing tests use fake system time.
