@@ -115,8 +115,10 @@ html[data-reduced-motion="true"] .fireworks-dim { transition: none; }
 html[data-reduced-motion="true"] .fireworks-canvas.fading { transition: none; }
 
 /* Fireworks replay on visit (issue 23) */
-:root { --replay-bg-opacity: 0.9; }
+:root { --replay-bg-opacity: 0.35; }
 .fireworks-dim.is-bg { opacity: var(--replay-bg-opacity); }
+/* Issue 26: lift carousel above dim (z2), below fireworks canvas (z4) and hint (z6); its controls (z4) stay inside this stacking context. */
+.stage[data-replay='done'] .carousel { z-index: 3; }
 .replay-hint { position: fixed; left: 0; right: 0; bottom: calc(var(--bar-h) + var(--space-3)); z-index: 6; text-align: center; margin: 0; color: var(--ink); background: var(--scrim); width: max-content; margin-inline: auto; padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); font-size: var(--text-small, .875rem); pointer-events: none; }
 .happy.replay-in { animation: replay-in .6s ease both; }
 @keyframes replay-in { from { opacity: 0; } to { opacity: 1; } }

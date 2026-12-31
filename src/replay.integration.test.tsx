@@ -32,6 +32,7 @@ describe('replay on visit', () => {
     expect(container.querySelector('.stage')).toHaveAttribute('data-replay', 'playing');
     expect(dim(container)).toHaveClass('is-active');
     expect(dim(container)).not.toHaveClass('is-bg');
+    expect(container.querySelector('.stage .carousel')).not.toBeNull(); // lift rule keys on data-replay=done only
   });
   it('shows the message after 7.5 s, then settles to the 90% background (AC3-5)', () => {
     const { container } = render(<App />);
@@ -44,6 +45,12 @@ describe('replay on visit', () => {
     expect(canvas(container)).toBeNull();
     expect(container.querySelector('.stage')).toHaveAttribute('data-replay', 'done');
     expect(dim(container)).toHaveClass('is-bg');
+    const carousel = container.querySelector('.stage .carousel')!;
+    expect(carousel).not.toBeNull();
+    for (let n: HTMLElement | null = carousel as HTMLElement; n; n = n.parentElement) expect(n.style.pointerEvents).not.toBe('none');
+    const before = container.querySelector('[data-active="true"]')!.getAttribute('aria-label');
+    fireEvent.click(screen.getAllByRole('button', { name: /next/i })[0]);
+    expect(container.querySelector('[data-active="true"]')!.getAttribute('aria-label')).not.toBe(before);
     expect(screen.queryByRole('status')).toBeNull();
     expect(hasSeenReplay()).toBe(true);
   });

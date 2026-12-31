@@ -28,3 +28,10 @@ Next phase: plan.
 
 ## Resume here
 Next phase: implement.
+
+## Implement
+- Task 1 done: `--replay-bg-opacity` 0.35; `.stage[data-replay='done'] .carousel { z-index: 3 }`; tests in styles.test.ts and replay.integration.test.tsx. lint, test, build pass.
+- Needs human (optional, non-blocking): the lifted carousel has an opaque full-screen `--surface` background, so the 0.35 dim is no longer visible over it (kept per spec). Check in a real browser; no browser here.
+
+## Resume here
+Next phase: verify.
