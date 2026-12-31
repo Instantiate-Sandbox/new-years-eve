@@ -111,3 +111,45 @@ describe('useTestParam', () => {
     expect(renderHook(() => useTestParam('')).result.current).toBe(false);
   });
 });
+
+describe('replay force control (issue 23)', () => {
+  const canvas = (c: HTMLElement) => c.querySelector('canvas.fireworks-canvas');
+  beforeEach(() => {
+    vi.stubGlobal('requestAnimationFrame', () => 1);
+    vi.stubGlobal('cancelAnimationFrame', () => {});
+    HTMLCanvasElement.prototype.getContext = vi.fn(() => ({})) as never;
+  });
+  afterEach(() => vi.unstubAllGlobals());
+  it('starts and re-triggers the replay even when the session flag is set', () => {
+    enter();
+    const { container } = render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: '00:10' }));
+    expect(canvas(container)).toBeNull(); // flag set by the test setup
+    fireEvent.click(screen.getByRole('button', { name: 'Replay fireworks' }));
+    expect(canvas(container)).not.toBeNull();
+    const first = canvas(container);
+    fireEvent.click(screen.getByRole('button', { name: 'Replay fireworks' })); // clicking the panel does not skip
+    expect(canvas(container)).not.toBeNull();
+    expect(canvas(container)).not.toBe(first); // restarted
+  });
+  it('is disabled outside happy and greeting', () => {
+    enter();
+    render(<App />);
+    expect(screen.getByRole('button', { name: 'Replay fireworks' })).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: '23:59:50' }));
+    expect(screen.getByRole('button', { name: 'Replay fireworks' })).toBeDisabled();
+  });
+  it('replay=1 starts the replay on load with the test param', () => {
+    enter('?test=NYE2026&replay=1');
+    vi.setSystemTime(new Date(2027, 0, 1, 0, 10));
+    const { container } = render(<App />);
+    expect(canvas(container)).not.toBeNull();
+  });
+  it('replay=1 does nothing without the test param', () => {
+    enter('?replay=1');
+    vi.setSystemTime(new Date(2027, 0, 1, 0, 10));
+    const { container } = render(<App />);
+    expect(canvas(container)).toBeNull();
+    expect(screen.queryByText('TEST MODE')).toBeNull();
+  });
+});
