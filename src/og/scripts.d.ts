@@ -5,6 +5,8 @@ declare module '*/og-shared.mjs' {
   export const CAPTION: string;
   export const ALT: string;
   export const PALETTE: Record<string, string>;
+  export function measureTextWidth(text: string, fontSize: number): number;
+  export function fitText(text: string, opts: { maxWidth: number; fontSize: number; minFontSize?: number; maxLines?: number }): { lines: string[]; fontSize: number };
   export function mulberry32(seed: number): () => number;
   export function sceneSvg(o: { width: number; height: number; t: number; caption?: string; captionOpacity?: number; withTitle: boolean }): string;
   export function rasterise(svg: string, width: number): Buffer;
