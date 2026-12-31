@@ -19,3 +19,6 @@ All 5 plan tasks done and pushed (374 tests, lint, build green). Notes:
 
 ## Needs human (non-blocking)
 - Real-device CPU check of the 8x stepping and a visual check of the fade and 90% background (no browser in this worker).
+
+## Verify done
+lint, 374 tests and build green (see verify.md). Browser/CPU checks remain under Needs human (non-blocking). Next phase: review.
