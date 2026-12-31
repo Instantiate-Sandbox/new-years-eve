@@ -10,3 +10,6 @@ spec.md written. Resume here: plan phase.
 ## Plan phase · 2026-12-31
 plan.md written (3 tasks). Resume here: implement phase, Task 1.
 Note: the fixed `.ticker` is at the top (z 5), so the plan adds a `--ticker-h` offset so the card clears it.
+
+## Implement phase · 2026-12-31
+Tasks 1-3 done; all checks pass; verify.md written. Real-device check listed under Needs human in verify.md.
