@@ -1,5 +1,5 @@
 ---
-status: draft
+status: ready
 issue: 9
 ---
 # REQ-9: Social share preview
