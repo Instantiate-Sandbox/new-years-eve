@@ -29,3 +29,8 @@ Implement complete (Tasks 1–11). Next phase: verify/review.
 - Needs human: add CC0/CC-BY tracks to `public/audio/`, `src/content/tracks.ts` and `CREDITS.md` (see README / CREDITS.md).
 - Tasks 9–10 done. Ruling: midnight show is exactly 10 min, so the spec's "00:10" preset (end boundary, exclusive) lands on the Happy New Year screen; test uses 00:05 for the midnight view. Change MIDNIGHT_SHOW_MS if a longer show is wanted.
 - Task 11 done: README, verify.md written. Final independent review left to the review phase.
+
+- [x] verify: re-ran lint, test (67 passed), build on this branch; all green. verify.md current. Remaining items are under Needs human above.
+
+## Resume here
+Verify complete. Next phase: review.
