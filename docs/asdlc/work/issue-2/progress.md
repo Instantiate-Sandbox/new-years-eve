@@ -11,5 +11,8 @@ Note: no .asdlc/app/APP.md or .asdlc/repo.yaml exists yet in this repo.
 - Music may not be downloadable here; if not, supply CC0/CC-BY tracks in public/audio/ and tracks.ts.
 - Pages must be set to deploy from "GitHub Actions" in repo settings.
 
+- [x] plan: plan.md written (11 tasks).
+- Needs human (visual): fireworks/art/harbour looks can't be checked without a browser.
+
 ## Resume here
-Phase: plan. Next: write plan.md from spec.md.
+Phase: implement. Next: Task 1 in plan.md.
