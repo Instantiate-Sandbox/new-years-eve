@@ -157,3 +157,9 @@ describe('countdown mobile layout (issue 19)', () => {
   it('keeps the compact landscape scrim padding', () => expect(css).toMatch(/max-height: 500px\) \{[^}]*\}?[\s\S]*?\.countdown-scrim \{ padding: var\(--space-3\) var\(--space-6\); \}/));
   it('uses no !important in the mobile block', () => expect(mobileBlock).not.toMatch(/!important/));
 });
+
+describe('replay styles (issue 23)', () => {
+  it('declares the resting background opacity', () => {
+    expect(css).toContain('--replay-bg-opacity: 0.9');
+  });
+});
