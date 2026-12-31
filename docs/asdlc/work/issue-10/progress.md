@@ -47,3 +47,5 @@ Review phase: team feedback ("All good just push it through") received; no chang
 - PR #12 merged 2026-12-31. main ci green (run 52960584490); coverage.min 0 (no coverage command), so n/a.
 - No release-please or tags in this repo; release = GitHub Pages deploy: https://github.com/Instantiate-Sandbox/new-years-eve/actions/runs/52960584440 (success).
 - Still open for a person: real-browser check on mobile/tablet.
+
+Learn done: memory written, REQ-10 marked built.
