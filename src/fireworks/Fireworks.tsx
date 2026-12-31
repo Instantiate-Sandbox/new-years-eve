@@ -44,7 +44,7 @@ export function Fireworks({ show }: { show: 'family' | 'midnight' }) {
     let raf = 0;
     const frame = () => {
       engine.stepTo(offset());
-      draw(ctx, engine.particles(), reduced, dpr);
+      draw(ctx, engine.particles(), reduced, dpr, engine.shells());
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);

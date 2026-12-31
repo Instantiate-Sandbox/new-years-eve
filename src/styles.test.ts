@@ -85,7 +85,22 @@ describe('fireworks dim overlay (issue 10)', () => {
     expect(r).toMatch(/opacity:\s*0/);
     expect(r).toMatch(/transition:\s*opacity 1s/);
     expect(r).toMatch(/z-index:\s*2\b/);
-    expect(rule('.fireworks-canvas, .show-fallback')).toMatch(/z-index:\s*3/);
+    expect(rule('.fireworks-canvas, .show-fallback')).toMatch(/z-index:\s*4/);
+    const z = (sel: string) => Number(rule(sel).match(/z-index:\s*(\d+)/)?.[1]);
+    expect(z('.fireworks-dim')).toBeLessThan(z('.crowd'));
+    expect(z('.crowd')).toBeLessThan(z('.fireworks-canvas, .show-fallback'));
+    expect(z('.fireworks-canvas, .show-fallback')).toBeLessThan(z('.ticker'));
+    expect(z('.ticker')).toBe(z('.plug'));
+    expect(z('.plug')).toBeLessThan(z('.overlay'));
+    expect(z('.overlay')).toBeLessThan(z('.brand-footer'));
+    expect(z('.brand-footer')).toBeLessThan(z('.banner'));
+    const c = rule('.crowd');
+    expect(c).toMatch(/position:\s*fixed/);
+    expect(c).toMatch(/pointer-events:\s*none/);
+    expect(c).toMatch(/bottom:\s*var\(--bar-h\)/);
+    expect(c).toMatch(/height:\s*clamp\(/);
+    expect(rule('.crowd svg')).toMatch(/fill:\s*var\(--crowd\)/);
+    expect(brand).toMatch(/--crowd:\s*#[0-9a-fA-F]{6}/);
     expect(rule('.brand-footer')).toMatch(/z-index:\s*7/);
   });
   it('fades fully in when active and is instant under reduced motion', () => {

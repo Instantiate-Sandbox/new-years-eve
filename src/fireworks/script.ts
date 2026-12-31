@@ -34,7 +34,7 @@ export function buildScript(show: 'family' | 'midnight', lengthMs: number, seed 
       out.push({
         t: Math.min(end, Math.floor(t + i * 150)),
         x: 0.1 + rnd() * 0.8,
-        y: subdued ? 0.35 + rnd() * 0.2 : 0.12 + rnd() * 0.35,
+        y: subdued ? 0.3 + rnd() * 0.2 : 0.12 + rnd() * 0.35,
         color: pick(COLORS),
         kind: pick(kinds),
         size: size(),
@@ -46,7 +46,19 @@ export function buildScript(show: 'family' | 'midnight', lengthMs: number, seed 
       out.push({ t: Math.floor(t), x: rnd(), y: 0.1 + rnd() * 0.4, color: pick(COLORS), kind: pick(kinds), size: size() });
     }
   }
-  return out.sort((a, b) => a.t - b.t);
+  out.sort((a, b) => a.t - b.t);
+  // Stagger: bursts closer than 120 ms to the previous one (so also any within 300 ms) are pushed to at least 120 ms after it.
+  // The pass is monotone so no re-sort is needed. A tail launch that would pass `end` is dropped.
+  const staggered: Launch[] = [];
+  for (const l of out) {
+    const prev = staggered[staggered.length - 1];
+    if (prev && l.t - prev.t < 120) {
+      const t = prev.t + 120;
+      if (t > end) continue;
+      staggered.push({ ...l, t });
+    } else staggered.push(l);
+  }
+  return staggered;
 }
 
 const cache = new Map<string, Launch[]>();
