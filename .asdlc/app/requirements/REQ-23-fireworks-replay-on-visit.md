@@ -1,6 +1,8 @@
 ---
-status: ready
+status: built
 issue: 23
+pr: https://github.com/Instantiate-Sandbox/new-years-eve/pull/24
+release: https://github.com/Instantiate-Sandbox/new-years-eve/actions/runs/52972951700
 ---
 # REQ-23: Fireworks replay on visit
 
