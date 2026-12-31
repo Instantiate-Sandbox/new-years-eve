@@ -3,6 +3,7 @@ import { useNow } from '../clock/ClockProvider';
 import { FAMILY_SHOW_MS, MIDNIGHT_SHOW_MS, getPhase, showOffsetMs } from '../timeline';
 import { tracks as defaultTracks, type Track } from '../content/tracks';
 import { pickTrack } from './schedule';
+import { createFireworkSound, type FireworkSound } from '../fireworks/sound';
 
 interface AudioCtx {
   show: 'family' | 'midnight' | null;
@@ -14,6 +15,8 @@ interface AudioCtx {
   next: () => void;
   current: Track | null;
   error: string | null;
+  /** Synthesised firework sounds; null unless sound is enabled and not muted. */
+  fireworkSound: FireworkSound | null;
 }
 const Ctx = createContext<AudioCtx | null>(null);
 
@@ -29,6 +32,8 @@ export function AudioProvider({ children, tracks = defaultTracks }: { children: 
   const [skip, setSkip] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const webCtx = useRef<AudioContext | null>(null);
+  const fw = useMemo(() => createFireworkSound(() => webCtx.current), []);
 
   const current = useMemo(
     () => (show ? pickTrack(show, offset, length, tracks, skip) : null),
@@ -59,12 +64,21 @@ export function AudioProvider({ children, tracks = defaultTracks }: { children: 
     show,
     available: tracks.length > 0,
     enabled,
-    enable: () => { setEnabled(true); },
+    enable: () => {
+      setEnabled(true);
+      // Created inside the user gesture so browsers allow it to play.
+      try {
+        const AC = typeof AudioContext === 'undefined' ? undefined : AudioContext;
+        if (AC && !webCtx.current) webCtx.current = new AC();
+        void webCtx.current?.resume?.();
+      } catch { /* synth sound is optional */ }
+    },
     muted,
     toggleMute: () => setMuted((m) => !m),
     next: () => setSkip((s) => s + 1),
     current,
     error,
+    fireworkSound: enabled && !muted ? fw : null,
   };
 
   return (
