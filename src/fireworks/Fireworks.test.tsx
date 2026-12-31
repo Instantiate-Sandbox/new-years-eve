@@ -2,7 +2,7 @@ import { render, screen, act } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 const drawSpy = vi.fn();
-vi.mock('./draw', () => ({ draw: (...a: unknown[]) => drawSpy(...a) }));
+vi.mock('./draw', async (orig) => ({ ...(await orig<object>()), draw: (...a: unknown[]) => drawSpy(...a) }));
 
 import { ClockProvider } from '../clock/ClockProvider';
 import { Fireworks } from './Fireworks';

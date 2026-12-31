@@ -12,3 +12,14 @@ No tracks are bundled yet. To add one:
 ## Tracks
 
 _None yet._
+
+## Fonts
+
+- Plus Jakarta Sans (variable, latin and latin-ext subsets) by The Plus Jakarta Sans Project Authors,
+  https://github.com/tokotype/PlusJakartaSans, licensed under the SIL Open Font License 1.1 (OFL).
+  Self-hosted from `src/assets/fonts/`; the licence text is in `src/assets/fonts/OFL.txt`.
+
+## Music
+
+The show music is synthesised in the browser (`src/audio/music.ts`), so it has no licence to credit.
+Bundled tracks are optional; if you add some to `src/content/tracks.ts`, they replace the synthesised score.

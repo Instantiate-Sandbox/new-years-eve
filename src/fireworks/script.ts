@@ -1,7 +1,7 @@
+import { FIREWORK_COLORS as COLORS } from './draw';
 export type Intensity = 'subdued' | 'full';
 export type Launch = { t: number; x: number; y: number; color: string; size: number; kind: 'peony' | 'willow' | 'ring' | 'chrysanthemum' | 'palm' | 'crackle' };
 
-const COLORS = ['#ffb347', '#ff4f8b', '#ffffff', '#7ad7ff', '#b28dff', '#8cff9e'];
 const KINDS: Launch['kind'][] = ['peony', 'willow', 'ring', 'chrysanthemum', 'palm', 'crackle'];
 const SOFT_KINDS: Launch['kind'][] = ['peony', 'willow', 'ring'];
 

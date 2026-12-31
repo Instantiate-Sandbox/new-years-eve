@@ -1,0 +1,99 @@
+/* Instantiate brand tokens. The only place colours, radii, spacing and type settings are defined. */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('./assets/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('./assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Colour: the site is a night site, so the dark (navy) theme is the default */
+  --navy: #0e1b38;
+  --electric: #3b74ff;
+  --unit-brand: #8dabff;
+  --surface: #0e1b38;
+  --surface-raised: #172649;
+  --ink: #ffffff;
+  --ink-muted: #aeb9d1;
+  --border: #2a3a60;
+  --primary: #2a62ee;
+  --primary-hover: #1f4fc7;
+  --primary-text: #8caeff;
+  --primary-tint: #26407f;
+  --focus: #8caeff;
+  --on-primary: #ffffff;
+  /* Fireworks accents (the canvas reads these through draw.ts) */
+  --ember: #f6956b;
+  --emerald: #20c588;
+  --accent-soft: #8dabff;
+  --white: #ffffff;
+  --scrim: rgb(14 27 56 / 0.82);
+  --scrim-alpha: 0.82;
+
+  /* Radius */
+  --radius-chip: 8px;
+  --radius-button: 12px;
+  --radius-card: 18px;
+  --radius-hero: 28px;
+  --radius-pill: 999px;
+
+  /* Spacing on a 4px base */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --border-width: 1.5px;
+  --focus-width: 2px;
+  --tap-target: 44px;
+
+  /* Type */
+  --font: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+  --fw-body: 500;
+  --fw-heading: 800;
+  --text-display: 64px;
+  --lh-display: 68px;
+  --tracking-display: -0.04em;
+  --text-h1: 44px;
+  --lh-h1: 50px;
+  --tracking-h1: -0.035em;
+  --text-h2: 32px;
+  --lh-h2: 38px;
+  --tracking-h2: -0.03em;
+  --text-h3: 22px;
+  --lh-h3: 28px;
+  --tracking-h3: -0.02em;
+  --text-body: 16px;
+  --lh-body: 24px;
+  --text-small: 14px;
+  --lh-small: 20px;
+  --text-label: 13px;
+  --lh-label: 16px;
+  --tracking-label: 0.08em;
+}
+
+/* Light theme, for any surface that opts in with data-theme="light". */
+:root[data-theme='light'] {
+  --unit-brand: #3b74ff;
+  --surface: #f4f7fb;
+  --surface-raised: #ffffff;
+  --ink: #0e1b38;
+  --ink-muted: #4f5b73;
+  --border: #dce3ee;
+  --primary-text: #2457d6;
+  --primary-tint: #d6e2ff;
+  --focus: #3b74ff;
+}

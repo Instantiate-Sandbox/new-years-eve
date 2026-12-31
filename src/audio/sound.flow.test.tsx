@@ -28,7 +28,7 @@ function Ctl() { ctl = useClockControl(); return null; }
 const tree = () => (
   <ClockProvider><AudioProvider><Ctl /><SoundButton /></AudioProvider></ClockProvider>
 );
-const at = (...a: ConstructorParameters<typeof Date>) => vi.setSystemTime(new Date(...a));
+const at = (y: number, mo: number, d: number, h = 0, mi = 0) => vi.setSystemTime(new Date(y, mo, d, h, mi));
 
 beforeEach(() => {
   made = 0; state = 'suspended'; starts = []; resume = vi.fn(() => Promise.resolve());
@@ -76,7 +76,7 @@ describe('opt-in (AC 2.1, 2.2, 2.3)', () => {
   it.each([['20:29', [2026, 11, 31, 20, 29], false], ['20:30', [2026, 11, 31, 20, 30], true], ['22:00', [2026, 11, 31, 22, 0], false],
     ['23:30', [2026, 11, 31, 23, 30], true], ['15:00', [2026, 11, 31, 15, 0], false], ['00:05', [2027, 0, 1, 0, 5], true], ['03:00', [2027, 0, 1, 3, 0], false]] as const)(
     'button visible at %s: %s', (_n, d, shown) => {
-      at(...(d as unknown as [number, number, number, number, number]));
+      at(d[0], d[1], d[2], d[3], d[4]);
       render(tree());
       expect(!!screen.queryByRole('button', { name: 'Turn on sound' })).toBe(shown);
     });

@@ -12,6 +12,7 @@ import { GreetingView } from './views/GreetingView';
 import { TestMode } from './testmode/TestMode';
 import { AudioProvider } from './audio/AudioProvider';
 import { SoundButton } from './components/SoundButton';
+import { Footer } from './components/Footer';
 import { MiniPlayer } from './components/MiniPlayer';
 
 export function AppView() {
@@ -26,6 +27,7 @@ export function AppView() {
       <TestMode />
       <SoundButton />
       <MiniPlayer />
+      <Footer />
     </>
   );
 }
