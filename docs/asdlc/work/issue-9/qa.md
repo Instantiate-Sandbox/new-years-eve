@@ -26,3 +26,14 @@ Q1.6 [nice-to-know] What should the PNG show?
 
 Q1.7 [nice-to-know] What are the og:title and og:description?
   Proposed default: Title "Happy New Year from Sydney Harbour". Description "Countdown to midnight and may all your resolutions come through."
+
+## Answers
+Q1.1: Install npm-packaged tools via pnpm as dev dependencies (`@resvg/resvg-js` for SVG to PNG, `ffmpeg-static` or `@ffmpeg-installer/ffmpeg` for encoding). Generate the assets by script from the site's SVG scene art plus code-drawn fireworks frames, and commit the outputs. If the tools can't be installed, I will ship the tags, a PNG, and a placeholder or no MP4, and flag "Needs human" to render the video. (proposed default accepted)
+Q1.2: https://new-years-eve.instantiate.app (from APP.md). (proposed default accepted)
+Q1.3: "Happy New Year, and may all your resolutions come through" (as in the issue, capitalised, no trailing full stop), shown as an on-screen caption. (proposed default accepted)
+Q1.4: No audio. Silent video autoplays in social previews and keeps the file small. (proposed default accepted)
+Q1.5: 8 seconds, 1280x720, H.264 (yuv420p, faststart), 2 MB or less, 30 fps. (proposed default accepted)
+Q1.6: 1200x630, the harbour night scene with fireworks, the site's title text, and the existing brand palette and logo. (proposed default accepted)
+Q1.7: Title "Happy New Year from Sydney Harbour". Description "Countdown to midnight and may all your resolutions come through." (proposed default accepted)
+
+READY
