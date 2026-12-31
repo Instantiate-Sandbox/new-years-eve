@@ -1,5 +1,5 @@
 ---
-status: draft
+status: ready
 issue: 2
 ---
 # REQ-2: New Year's Eve 2026 experience
