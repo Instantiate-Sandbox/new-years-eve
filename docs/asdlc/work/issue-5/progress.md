@@ -31,3 +31,10 @@ Verify done (lint, tests, build re-run green; verify.md current). Next phase: re
 
 ## Review
 PR opened for asdlc/issue-5 (see PR). Reviewer/human to do the visual checks listed under Needs human above.
+
+## Release
+- PR #6 merged 2026-12-31; no release-please/release PR open; no tags (repo releases via GitHub Pages deploy).
+- main ci: success (https://github.com/Instantiate-Sandbox/new-years-eve/actions/runs/52912084271)
+- Deploy to GitHub Pages: success (https://github.com/Instantiate-Sandbox/new-years-eve/actions/runs/52912084169)
+- Coverage: no coverage command configured; coverage.min = 0, so the threshold is trivially met.
+- Visual/audio checks under "Needs human" above are still open.
