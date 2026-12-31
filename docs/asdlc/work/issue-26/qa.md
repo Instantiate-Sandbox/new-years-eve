@@ -19,3 +19,12 @@ Q1.4 [nice-to-know] Should the replay hint pill (z 6) and the countdown/ticker s
 
 Q1.5 [nice-to-know] Should the live show (non-replay) dim stay exactly as is?
   Proposed default: Yes. Only the replay-specific rules change.
+
+## Answers
+Q1.1: 0.35 (was 0.9), tuned so text keeps WCAG 2.2 AA contrast. (proposed default accepted)
+Q1.2: Lift the whole carousel (card and controls) above the dim layer during replay only. The text is then undimmed, and AA contrast comes from the card's own background. (proposed default accepted)
+Q1.3: Yes. Put them above the dim layer, but below the fireworks canvas so shells still draw over them. (proposed default accepted)
+Q1.4: Yes, unchanged. (proposed default accepted)
+Q1.5: Yes. Only the replay-specific rules change. (proposed default accepted)
+
+READY

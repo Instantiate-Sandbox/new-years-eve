@@ -8,3 +8,9 @@ Type: bug · Priority: p2 · Repo: new-years-eve (home) · Related: REQ-23
 
 ## Resume here
 Next phase: clarify. Open question: desired replay overlay opacity, and whether controls should be fully opaque.
+
+## Clarify
+- Round 1 answered (all defaults accepted). qa.md marked READY.
+
+## Resume here
+Next phase: spec.
