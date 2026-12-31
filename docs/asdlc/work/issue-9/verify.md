@@ -21,3 +21,6 @@ typecheck, coverage and e2e are null in repo.yaml (not run).
 ## Not verified here
 - Visual quality of PNG and MP4. The video was never viewed.
 - Whether the custom domain serves the site root. Tags use `https://new-years-eve.instantiate.app/`, while Vite `base` is `/new-years-eve/`.
+
+## Re-verify (current branch head)
+lint, test (269 pass) and build all green. Share tags, PNG/MP4 assets and og tests present. Still open (Needs human): visual check of PNG/MP4.

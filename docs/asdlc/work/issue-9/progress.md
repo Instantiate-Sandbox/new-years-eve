@@ -36,3 +36,8 @@ Review: PR next.
 Per feedback.md: rebased work onto current main as new branch `asdlc/issue-9-share-preview` (CREDITS.md conflict resolved: font + audio sections kept). Lint, test, build green on new base. Old branch asdlc/issue-9 and PR #11 replaced. Still open: visual check of PNG/MP4.
 ## Resume here
 Release prep done: new PR open; merge is for a human (agents never push to main).
+
+## Verify phase (re-run)
+lint, test (269 pass), build green on current head. verify.md updated. Visual check of PNG/MP4 still needs a human.
+## Resume here
+Verify done. Next phase: review.
