@@ -10,6 +10,7 @@ import { FinalView } from './views/FinalView';
 import { HappyView } from './views/HappyView';
 import { GreetingView } from './views/GreetingView';
 import { TestMode } from './testmode/TestMode';
+import { Banner } from './components/Banner';
 import { Footer } from './components/Footer';
 
 export function AppView() {
@@ -22,6 +23,7 @@ export function AppView() {
     <>
       <Stage phase={phase}>{overlayFor(phase)}</Stage>
       <TestMode />
+      {phase !== 'family' && phase !== 'midnight' && <Banner />}
       <Footer />
     </>
   );

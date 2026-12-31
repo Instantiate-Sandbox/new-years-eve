@@ -44,8 +44,10 @@ a { color: var(--primary-text); }
 .carousel-dot[aria-current='true']::after { background: var(--primary-text); }
 
 /* Fireworks overlay */
+/* Banner: z 8 so it stays visible over the countdown/final overlays (z 6); it sits above the footer (z 7), never over it. */
+.banner { position: fixed; right: var(--space-4); bottom: calc(var(--footer-h) + var(--space-4) + env(safe-area-inset-bottom)); z-index: 8; margin: 0; padding: var(--space-2) var(--space-4); background: var(--surface-raised); color: var(--ink); border: var(--border-width) solid var(--border); border-radius: var(--radius-pill); font-size: var(--text-small); pointer-events: none; }
 /* Sits in .stage: above the carousel, below the canvas (z 3). */
-.fireworks-dim { position: fixed; inset: 0; z-index: 2; background: rgb(0 0 0 / 0.85); opacity: 0; transition: opacity 1s; pointer-events: none; }
+.fireworks-dim { position: fixed; inset: 0; z-index: 2; background: var(--dim); opacity: 0; transition: opacity 1s; pointer-events: none; }
 .fireworks-dim.is-active { opacity: 1; }
 html[data-reduced-motion="true"] .fireworks-dim { transition: none; }
 .fireworks-canvas, .show-fallback { position: fixed; inset: 0; z-index: 3; width: 100vw; height: 100dvh; pointer-events: none; }
@@ -92,8 +94,11 @@ html[data-reduced-motion="true"] .fireworks-dim { transition: none; }
 .testmode button[aria-pressed='true'] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
 
 @media (max-width: 600px) {
-  :root { --bar-h: calc(5.5rem + var(--footer-h)); }
-  .carousel-card { left: 0; right: 0; max-width: none; bottom: calc(var(--bar-h) + 4rem + env(safe-area-inset-bottom)); border-radius: var(--radius-card) var(--radius-card) 0 0; padding: var(--space-4); max-height: 45dvh; overflow-y: auto; }
+  :root { --bar-h: calc(5.5rem + var(--footer-h)); --banner-h: 2.5rem; }
+  /* Mobile stacking, bottom to top: footer, plug bar (--bar-h), banner strip (--banner-h), carousel controls, card. */
+  .banner { left: 0; right: 0; bottom: var(--bar-h); text-align: center; padding-bottom: env(safe-area-inset-bottom); border-radius: 0; border-left: 0; border-right: 0; }
+  .carousel-controls { bottom: calc(var(--bar-h) + var(--banner-h) + var(--space-3) + env(safe-area-inset-bottom)); }
+  .carousel-card { left: 0; right: 0; max-width: none; bottom: calc(var(--bar-h) + var(--banner-h) + 4rem + env(safe-area-inset-bottom)); border-radius: var(--radius-card) var(--radius-card) 0 0; padding: var(--space-4); max-height: 45dvh; overflow-y: auto; }
   .carousel-dots { display: none; }
   .countdown-scrim { padding: var(--space-4); }
   .testmode-panel { max-height: 60dvh; overflow-y: auto; }

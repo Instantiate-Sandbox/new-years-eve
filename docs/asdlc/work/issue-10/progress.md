@@ -20,3 +20,5 @@ Task 1 done: audio/sound/MiniPlayer/Credits/tracks removed, CSS, tests, README, 
 Next: Task 2 (dim overlay), then Task 3 (banner), Task 4 (a11y/docs).
 
 Task 2 done: DimOverlay (rendered inside Stage, not AppView, so z-index 2 sits inside the stage stacking context below the canvas z3).
+
+Task 3 done: Banner (z 8 so it shows over countdown overlays; mobile strip above plug bar); dim colour moved to brand token --dim.
