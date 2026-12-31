@@ -1,0 +1,34 @@
+# Contract between this repo and the ASDLC harness. Agents run THESE commands.
+# The repo has no code yet (README only), so no command could be proven. They are null until
+# the first implementation PR scaffolds the React app (pnpm + Vite); that PR must fill them in.
+version: 1
+app: new-years-eve
+role: [home]
+stack: [react]
+home_repo: Instantiate-Sandbox/new-years-eve
+default_branch: main
+commands:
+  install:   null   # expected: pnpm install --frozen-lockfile
+  lint:      null
+  typecheck: null
+  test:      null
+  coverage:  null
+  e2e:       null
+  build:     null
+coverage:
+  min: 0
+  ratchet: true
+protected_paths:
+  - ".github/workflows/**"
+  - "infra/**"
+services:
+  []
+timeouts:
+  command_minutes: 20
+network_allow:
+  []
+health:
+  staging: null
+  production: null
+release:
+  type: release-please
