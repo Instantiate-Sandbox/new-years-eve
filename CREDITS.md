@@ -12,3 +12,7 @@ No tracks are bundled yet. To add one:
 ## Tracks
 
 _None yet._
+
+## Fonts
+
+- DejaVu Sans Bold (`scripts/fonts/DejaVuSans-Bold.ttf`) by Bitstream / the DejaVu authors: https://dejavu-fonts.github.io/: Bitstream Vera licence (free to use and bundle; see `scripts/fonts/DejaVu-LICENSE.txt`). Used only to render the share preview image and video.

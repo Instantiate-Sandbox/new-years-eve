@@ -11,3 +11,13 @@ Spec done. Next phase: plan.
 plan.md written (4 tasks). Needs human: confirm deployment origin (Pages base `/new-years-eve/` vs root domain tags); visual check of assets.
 ## Resume here
 Plan done. Next phase: implement.
+
+## Implement phase
+All 4 plan tasks done. Tags, PNG (47 KB), MP4 (180 KB, 8 s, 1280x720), generators, tests (`src/og/og.test.ts`), README and CREDITS. lint, test, build green. `pnpm-workspace.yaml` added (`allowBuilds: ffmpeg-static`) so pnpm runs its binary download. Font: DejaVu Sans Bold bundled (no system fonts here).
+I viewed the PNG: fireworks are fairly faint but legible; the MP4 was not viewed.
+
+## Needs human
+- Confirm the custom domain serves the site root; otherwise tags must use `/new-years-eve/og-*` (Pages base).
+- Open og-image.png and og-video.mp4 and judge visual quality (video not viewable here).
+## Resume here
+Implement done. Next phase: verify.

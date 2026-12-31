@@ -31,3 +31,7 @@ The wordmark is `src/assets/logo.svg` and colours are CSS variables in `src/styl
 
 ## Deploy (GitHub Pages)
 `vite.config.ts` sets `base: '/new-years-eve/'`. The workflow is `.github/workflows/pages.yml`, and Pages is set to **GitHub Actions**. It deploys on push to `main`.
+
+## Share preview assets
+
+`index.html` carries Open Graph and Twitter card tags pointing at `https://new-years-eve.instantiate.app/og-image.png` (1200x630) and `/og-video.mp4` (8 s, silent). Both files live in `public/` and are committed. Regenerate them with `pnpm assets:og` (deterministic; needs the dev dependencies `@resvg/resvg-js` and `ffmpeg-static`). Note: Vite `base` is `/new-years-eve/`, so on GitHub Pages the files are served under that prefix; the tags only resolve when the custom domain serves the site root.
