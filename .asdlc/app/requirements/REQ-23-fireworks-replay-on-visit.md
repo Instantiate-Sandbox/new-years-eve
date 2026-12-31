@@ -1,5 +1,5 @@
 ---
-status: draft
+status: ready
 issue: 23
 ---
 # REQ-23: Fireworks replay on visit

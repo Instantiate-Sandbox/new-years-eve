@@ -25,3 +25,14 @@ Q1.6 [nice-to-know] Should the test clock/test mode be able to trigger or force 
 
 Q1.7 [nice-to-know] Should visitors be able to skip the replay?
   Proposed default: Yes, any click, tap or key press skips to the message.
+
+## Answers
+Q1.1: Once per browser session (sessionStorage); reloads in the same tab skip it. (proposed default accepted)
+Q1.2: Yes, 60s of show-time plays in ~7.5s. (proposed default accepted)
+Q1.3: Only when the real show is over (after midnight at the target zone). During the live countdown or real show, behave as today. (proposed default accepted)
+Q1.4: Show the Happy New Year message, fade the fireworks canvas out, then return the background to ~90% opacity once all particles are gone. (proposed default accepted)
+Q1.5: Skip the replay and show the message directly, with a static background at ~90% opacity. (proposed default accepted)
+Q1.6: Yes, a test-mode flag forces the replay so it can be tested deterministically. (proposed default accepted)
+Q1.7: Yes, any click, tap or key press skips to the message. (proposed default accepted)
+
+READY

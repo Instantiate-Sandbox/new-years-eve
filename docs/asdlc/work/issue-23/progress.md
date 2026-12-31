@@ -1,4 +1,4 @@
 # Progress: issue 23
 
 ## Resume here
-Intake done. Next phase: clarify (see open questions in issue #23 and REQ-23).
+Clarify done (round 1 answered, all defaults accepted; REQ-23 status ready). Next phase: spec.
