@@ -13,3 +13,5 @@ Phase intake complete. Next: clarify (asdlc:clarify). Open questions: crowd styl
 
 ## Needs human
 - Eyeball the show on desktop and mobile (no browser in the worker): pacing, shell tail look, crowd size vs banner/plug bar.
+
+- review complete: PR opened.
