@@ -1,0 +1,10 @@
+# Progress: issue 26 (Replay mode visibility changes)
+
+Type: bug · Priority: p2 · Repo: new-years-eve (home) · Related: REQ-23
+
+## Done
+- intake: issue rewritten into the template; labels set (asdlc:bug, p2, asdlc:clarify).
+- No new REQ (bug in existing REQ-23 feature).
+
+## Resume here
+Next phase: clarify. Open question: desired replay overlay opacity, and whether controls should be fully opaque.
