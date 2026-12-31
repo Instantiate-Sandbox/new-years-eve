@@ -30,8 +30,3 @@ Q1.3: "Happy 2027 from Instantiate", using existing Instantiate brand colours, s
 Q1.4: Bottom-right on desktop and tablet; on mobile, a centred strip at the bottom with safe-area padding, never covering the countdown, story carousel controls or main content or other controls.
 Q1.5: No; it is small and non-interactive, and hidden whenever fireworks are active. (proposed default accepted)
 Q1.6: Yes, every state where fireworks are not running. (proposed default accepted)
-
-## Decision
-All round 1 questions answered (Q1.4 refined: also never covers other controls). Definition of Ready met.
-
-READY
