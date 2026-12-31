@@ -22,7 +22,6 @@ Implement complete (Tasks 1–11). Next phase: verify/review.
 - Ruling: push rejected for `.github/workflows/pages.yml` (GitHub App lacks `workflows` permission). Workflow kept at `deploy/pages.yml`; a person must move it to `.github/workflows/pages.yml`.
 
 ## Needs human
-- Move `deploy/pages.yml` to `.github/workflows/pages.yml` (the bot token can't push workflow files), then set Pages source to "GitHub Actions".
 - Tasks 2–5 done. Ruling: `createEngine(script)` takes the launch script as an argument (plan's no-arg signature couldn't know the script).
 - Tasks 6–7 done (show view, phase views, routing). Ruling: App = ClockProvider + exported AppView; routing tests use fake system time.
 - Task 8 done. Music hosts (incompetech, FMA, archive.org) unreachable from this worker, so `tracks: []`; tests use fixtures. Sound button/player stay hidden until tracks exist.
@@ -34,3 +33,5 @@ Implement complete (Tasks 1–11). Next phase: verify/review.
 
 ## Resume here
 Verify complete. Next phase: review.
+- Feedback applied: deploy/pages.yml deleted (person added .github/workflows/pages.yml; Pages set to Actions, so that Needs-human item is resolved). Music tracks stay empty by decision.
+- review: inline foreground review of the diff (timeline, clock, engine, show view, test mode) found no blocking issues. Remaining Needs human: brand assets, visual check of the show (no browser here).

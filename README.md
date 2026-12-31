@@ -30,4 +30,4 @@ No tracks are bundled yet. Add CC0 / CC-BY tracks to `public/audio/`, register t
 The wordmark is `src/assets/logo.svg` and colours are CSS variables in `src/styles.css`; replace with the real brand assets.
 
 ## Deploy (GitHub Pages)
-`vite.config.ts` sets `base: '/new-years-eve/'`. The workflow is stored at `deploy/pages.yml`. Move it to `.github/workflows/pages.yml` (the automation token can't push workflow files), and set Settings → Pages → Source to **GitHub Actions**. It deploys on push to `main`.
+`vite.config.ts` sets `base: '/new-years-eve/'`. The workflow is `.github/workflows/pages.yml`, and Pages is set to **GitHub Actions**. It deploys on push to `main`.

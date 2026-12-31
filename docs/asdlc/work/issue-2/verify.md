@@ -1,6 +1,6 @@
 # Verification: issue 2
 
-Commands run on this branch: `pnpm lint` (clean), `pnpm test` (9 files, 67 tests passed), `pnpm build` (ok, `dist/` 176K, asset URLs under `/new-years-eve/`). `deploy/pages.yml` parses and triggers on push to `main`.
+Commands run on this branch: `pnpm lint` (clean), `pnpm test` (9 files, 67 tests passed), `pnpm build` (ok, `dist/` 176K, asset URLs under `/new-years-eve/`). `.github/workflows/pages.yml` parses and triggers on push to `main`.
 
 | AC | Evidence |
 |---|---|
@@ -23,7 +23,6 @@ Commands run on this branch: `pnpm lint` (clean), `pnpm test` (9 files, 67 tests
 - AC14/15 with real tracks: none could be downloaded (music hosts unreachable).
 
 ## Needs human
-- Move `deploy/pages.yml` to `.github/workflows/pages.yml`; set Pages source to "GitHub Actions".
 - Add CC0/CC-BY tracks (`public/audio/`, `src/content/tracks.ts`, `CREDITS.md`).
 - Supply real Instantiate logo/colours (instantiate.com.au blocked here).
 - Eyeball the shows and art in a browser; use test mode (`NYE2026`).
