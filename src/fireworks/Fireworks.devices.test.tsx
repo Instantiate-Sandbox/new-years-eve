@@ -1,8 +1,6 @@
 import { render, act } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
-vi.mock('../audio/AudioProvider', async (orig) => ({ ...(await orig<object>()), useAudio: () => ({ fireworkSound: null }) }));
-
 import App from '../App';
 import { ClockProvider } from '../clock/ClockProvider';
 import { Fireworks } from './Fireworks';

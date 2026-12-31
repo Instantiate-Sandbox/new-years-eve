@@ -61,3 +61,11 @@ describe('App routing', () => {
     expect(view(container)).toBe('page');
   });
 });
+
+describe('no sound feature (issue 10)', () => {
+  it('renders no sound control or audio element', () => {
+    const { container } = render(<App />);
+    expect(screen.queryByRole('button', { name: /sound/i })).toBeNull();
+    expect(container.ownerDocument.querySelector('audio')).toBeNull();
+  });
+});

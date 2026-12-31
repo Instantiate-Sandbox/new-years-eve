@@ -30,12 +30,6 @@ describe('Stage in every phase (AC1)', () => {
     expect(screen.getByRole('region', { name: 'Australian stories' })).toBeInTheDocument();
     expect(container.querySelector('[data-active="true"]')).toHaveAttribute('aria-label', expect.stringMatching(/^1 of /));
   });
-  it('keeps the SoundButton during a show', () => {
-    vi.stubGlobal('AudioContext', vi.fn());
-    at(new Date(2026, 11, 31, 21, 1));
-    render(<App />);
-    expect(screen.getByRole('button', { name: /turn on sound/i })).toBeInTheDocument();
-  });
   it('countdown overlay still shows the number', () => {
     at(new Date(2026, 11, 31, 23, 59, 30));
     render(<App />);

@@ -44,7 +44,7 @@ describe('timeline in several time zones (AC 4.2)', () => {
     expect(phases).toEqual(['day', 'family', 'family', 'evening', 'countdown', 'final', 'midnight', 'happy', 'greeting']);
   });
   it('timeline code has no UTC or zone names (AC 4.1)', () => {
-    const files = ['timeline.ts', 'fireworks/script.ts', 'audio/schedule.ts', 'audio/music.ts', 'clock/ClockProvider.tsx', 'testmode/TestPanel.tsx', 'testmode/TestMode.tsx'];
+    const files = ['timeline.ts', 'fireworks/script.ts', 'clock/ClockProvider.tsx', 'testmode/TestPanel.tsx', 'testmode/TestMode.tsx'];
     for (const f of files) {
       const p = path.resolve(__dirname, f);
       if (!fs.existsSync(p)) continue;

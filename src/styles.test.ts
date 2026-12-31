@@ -75,3 +75,43 @@ describe('hero countdown CSS (AC 3.1)', () => {
     expect(css).toMatch(/@media \(orientation: landscape\) and \(max-height: 500px\)/);
   });
 });
+
+describe('fireworks dim overlay (issue 10)', () => {
+  it('is a click-through fixed layer between carousel and canvas', () => {
+    const r = rule('.fireworks-dim');
+    expect(r).toMatch(/pointer-events:\s*none/);
+    expect(r).toMatch(/background:\s*var\(--dim\)/);
+    expect(brand).toMatch(/--dim:\s*rgb\(0 0 0 \/ 0\.85\)/);
+    expect(r).toMatch(/opacity:\s*0/);
+    expect(r).toMatch(/transition:\s*opacity 1s/);
+    expect(r).toMatch(/z-index:\s*2\b/);
+    expect(rule('.fireworks-canvas, .show-fallback')).toMatch(/z-index:\s*3/);
+    expect(rule('.brand-footer')).toMatch(/z-index:\s*7/);
+  });
+  it('fades fully in when active and is instant under reduced motion', () => {
+    expect(rule('.fireworks-dim.is-active')).toMatch(/opacity:\s*1/);
+    expect(css).toMatch(/html\[data-reduced-motion="true"\] \.fireworks-dim\s*\{[^}]*transition:\s*none/);
+  });
+});
+
+describe('banner (issue 10)', () => {
+  it('is a fixed, click-through pill at bottom-right using brand tokens only', () => {
+    const r = rule('.banner');
+    expect(r).toMatch(/position:\s*fixed/);
+    expect(r).toMatch(/pointer-events:\s*none/);
+    expect(r).toMatch(/right:\s*var\(--space-4\)/);
+    expect(r).toMatch(/bottom:\s*calc\(var\(--footer-h\) \+ var\(--space-4\) \+ env\(safe-area-inset-bottom\)\)/);
+    for (const t of ['--surface-raised', '--ink', '--border', '--radius-pill', '--text-small']) expect(r).toContain(`var(${t})`);
+    expect(r).not.toMatch(/#[0-9a-f]{3,6}\b|rgb\(/i);
+  });
+  it('ink on the raised surface is at least 4.5:1', () => {
+    expect(ratio(token('--ink'), token('--surface-raised'))).toBeGreaterThanOrEqual(4.5);
+  });
+  it('mobile: centred strip, and space is reserved via --banner-h', () => {
+    const mobile = css.slice(css.indexOf('@media (max-width: 600px)'));
+    expect(mobile).toMatch(/--banner-h:\s*[\d.]+rem/);
+    expect(mobile).toMatch(/\.banner\s*\{[^}]*left:\s*0[^}]*right:\s*0[^}]*text-align:\s*center[^}]*padding-bottom:\s*env\(safe-area-inset-bottom\)/);
+    expect(mobile).toMatch(/\.carousel-card\s*\{[^}]*bottom:[^;]*var\(--banner-h\)/);
+    expect(mobile).toMatch(/\.carousel-controls\s*\{[^}]*bottom:[^;]*var\(--banner-h\)/);
+  });
+});
